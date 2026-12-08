@@ -10,2093 +10,1190 @@ const HTML_PAGE = `
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="page.title">VoiceCraft - AI-Powered Voice Processing Platform</title>
-    <meta name="description" content="" data-i18n-content="page.description">
-    <meta name="keywords" content="" data-i18n-content="page.keywords">
-    <style>
-        :root {
-            --primary-color: #2563eb;
-            --primary-hover: #1d4ed8;
-            --secondary-color: #64748b;
-            --success-color: #059669;
-            --warning-color: #d97706;
-            --error-color: #dc2626;
-            --background-color: #f8fafc;
-            --surface-color: #ffffff;
-            --text-primary: #0f172a;
-            --text-secondary: #475569;  
-            --border-color: #e2e8f0;
-            --border-focus: #3b82f6;
-            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
-            --radius-sm: 6px;
-            --radius-md: 8px;
-            --radius-lg: 12px;
-            --radius-xl: 16px;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: var(--background-color);
-            color: var(--text-primary);
-            line-height: 1.6;
-            min-height: 100vh;
-        }
-        
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        
-        .header {
-            background: var(--surface-color);
-            border-radius: var(--radius-xl);
-            box-shadow: var(--shadow-lg);
-            padding: 40px 30px;
-            text-align: center;
-            margin-bottom: 30px;
-            border: 1px solid var(--border-color);
-        }
-        
-        .header h1 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: var(--primary-color);
-            margin-bottom: 12px;
-            letter-spacing: -0.025em;
-        }
-        
-        .header .subtitle {
-            font-size: 1.125rem;
-            color: var(--text-secondary);
-            margin-bottom: 20px;
-            font-weight: 500;
-        }
-        
-        .header .features {
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            flex-wrap: wrap;
-            margin-top: 20px;
-        }
-        
-        .feature-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--text-secondary);
-            font-size: 0.875rem;
-            font-weight: 500;
-        }
-        
-        .feature-icon {
-            width: 20px;
-            height: 20px;
-            color: var(--success-color);
-        }
-        
-        .main-content {
-            background: var(--surface-color);
-            border-radius: var(--radius-xl);
-            box-shadow: var(--shadow-lg);
-            border: 1px solid var(--border-color);
-            overflow: hidden;
-        }
-        
-        .form-container {
-            padding: 40px;
-        }
-        
-        .form-group {
-            margin-bottom: 24px;
-        }
-        
-        .form-label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: var(--text-primary);
-            font-size: 0.875rem;
-        }
-        
-        .form-input, .form-select, .form-textarea {
-            width: 100%;
-            padding: 12px 16px;
-            border: 2px solid var(--border-color);
-            border-radius: var(--radius-md);
-            font-size: 16px;
-            color: var(--text-primary);
-            background: var(--surface-color);
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        .form-input:focus, .form-select:focus, .form-textarea:focus {
-            outline: none;
-            border-color: var(--border-focus);
-            box-shadow: 0 0 0 3px rgb(59 130 246 / 0.1);
-        }
-        
-        .form-textarea {
-            min-height: 120px;
-            resize: vertical;
-            font-family: inherit;
-        }
-        
-        .controls-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            margin-bottom: 32px;
-        }
-        
-        .btn-primary {
-            width: 100%;
-            background: var(--primary-color);
-            color: white;
-            border: none;
-            padding: 16px 32px;
-            font-size: 16px;
-            font-weight: 600;
-            border-radius: var(--radius-md);
-            cursor: pointer;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-        
-        .btn-primary:hover:not(:disabled) {
-            background: var(--primary-hover);
-            transform: translateY(-1px);
-            box-shadow: var(--shadow-md);
-        }
-        
-        .btn-primary:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            transform: none;
-        }
-        
-        .btn-secondary {
-            background: var(--success-color);
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            border-radius: var(--radius-md);
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-weight: 500;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        .btn-secondary:hover {
-            background: #047857;
-            transform: translateY(-1px);
-        }
-        
-        .result-container {
-            margin-top: 32px;
-            padding: 24px;
-            background: var(--background-color);
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--border-color);
-            display: none;
-        }
-        
-        .audio-player {
-            width: 100%;
-            margin-bottom: 16px;
-            border-radius: var(--radius-md);
-        }
-        
-        .error-message {
-            color: var(--error-color);
-            background: #fef2f2;
-            border: 1px solid #fecaca;
-            padding: 16px;
-            border-radius: var(--radius-md);
-            margin-top: 16px;
-            font-weight: 500;
-        }
-        
-        .loading-container {
-            text-align: center;
-            padding: 32px 20px;
-        }
-        
-        .loading-spinner {
-            width: 40px;
-            height: 40px;
-            border: 3px solid var(--border-color);
-            border-top: 3px solid var(--primary-color);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 16px;
-        }
-        
-        .loading-text {
-            color: var(--text-secondary);
-            font-weight: 500;
-        }
-        
-        .wechat-promotion {
-            margin-top: 40px;
-            background: var(--surface-color);
-            border-radius: var(--radius-xl);
-            box-shadow: var(--shadow-md);
-            border: 1px solid var(--border-color);
-            overflow: hidden;
-        }
-        
-        .promotion-header {
-            background: #f1f5f9;
-            padding: 20px 30px;
-            border-bottom: 1px solid var(--border-color);
-        }
-        
-        .promotion-title {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: 8px;
-        }
-        
-        .promotion-subtitle {
-            color: var(--text-secondary);
-            font-size: 0.875rem;
-        }
-        
-        .promotion-content {
-            padding: 30px;
-            display: grid;
-            grid-template-columns: auto 1fr;
-            gap: 24px;
-            align-items: center;
-        }
-        
-        .qr-code {
-            width: 120px;
-            height: 120px;
-            border: 2px solid var(--border-color);
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .qr-code img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        
-        .promotion-info h3 {
-            font-size: 1.125rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: 12px;
-        }
-        
-        .promotion-info p {
-            color: var(--text-secondary);
-            margin-bottom: 16px;
-            line-height: 1.6;
-        }
-        
-        .benefits-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-        
-        .benefits-list li {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--text-secondary);
-            font-size: 0.875rem;
-            margin-bottom: 8px;
-        }
-        
-        .benefits-list li:before {
-            content: "✓";
-            color: var(--success-color);
-            font-weight: bold;
-            font-size: 1rem;
-        }
-        
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .fade-in {
-            animation: fadeIn 0.3s ease-out;
-        }
-        
-        /* 输入方式选择优化样式 */
-        .input-method-tabs {
-            display: flex;
-            gap: 4px;
-            margin-bottom: 20px;
-            background: var(--background-color);
-            padding: 4px;
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--border-color);
-        }
-        
-        .tab-btn {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 14px 20px;
-            border: none;
-            background: transparent;
-            color: var(--text-secondary);
-            border-radius: var(--radius-md);
-            font-size: 0.9rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-        }
-        
-        .tab-btn:hover {
-            color: var(--primary-color);
-            background: rgba(37, 99, 235, 0.05);
-        }
-        
-        .tab-btn.active {
-            background: var(--primary-color);
-            color: white;
-            box-shadow: var(--shadow-sm);
-            transform: translateY(-1px);
-        }
-        
-        .tab-btn .tab-icon {
-            width: 20px;
-            height: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 6px;
-            background: rgba(255, 255, 255, 0.1);
-            font-size: 0.875rem;
-        }
-        
-        .tab-btn:not(.active) .tab-icon {
-            background: rgba(100, 116, 139, 0.1);
-        }
-        
-        .file-upload-container {
-            width: 100%;
-        }
-        
-        .file-drop-zone {
-            border: 2px dashed var(--border-color);
-            border-radius: var(--radius-lg);
-            padding: 48px 24px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            background: linear-gradient(135deg, var(--background-color) 0%, rgba(248, 250, 252, 0.8) 100%);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .file-drop-zone::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(99, 102, 241, 0.05) 100%);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-        
-        .file-drop-zone:hover::before,
-        .file-drop-zone.dragover::before {
-            opacity: 1;
-        }
-        
-        .file-drop-zone:hover,
-        .file-drop-zone.dragover {
-            border-color: var(--primary-color);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.15);
-        }
-        
-        .file-drop-content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-            position: relative;
-            z-index: 1;
-        }
-        
-        .file-drop-icon {
-            width: 64px;
-            height: 64px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, var(--primary-color) 0%, #3b82f6 100%);
-            border-radius: var(--radius-lg);
-            color: white;
-            margin-bottom: 8px;
-            box-shadow: var(--shadow-md);
-            position: relative;
-        }
-        
-        .file-drop-text {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin: 0;
-            line-height: 1.4;
-        }
-        
-        .file-drop-hint {
-            font-size: 0.875rem;
-            color: var(--text-secondary);
-            margin: 0;
-            padding: 8px 16px;
-            background: rgba(100, 116, 139, 0.1);
-            border-radius: var(--radius-sm);
-        }
-        
-        .file-info {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 20px;
-            background: linear-gradient(135deg, var(--surface-color) 0%, rgba(248, 250, 252, 0.5) 100%);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg);
-            margin-top: 16px;
-            box-shadow: var(--shadow-sm);
-            transition: all 0.2s ease;
-        }
-        
-        .file-info:hover {
-            transform: translateY(-1px);
-            box-shadow: var(--shadow-md);
-        }
-        
-        .file-details {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            flex: 1;
-        }
-        
-        .file-name {
-            font-weight: 600;
-            color: var(--text-primary);
-            font-size: 0.95rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .file-name::before {
-            content: '';
-            width: 16px;
-            height: 16px;
-            background: var(--primary-color);
-            border-radius: 3px;
-            opacity: 0.8;
-            flex-shrink: 0;
-        }
-        
-        .file-size {
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            background: rgba(100, 116, 139, 0.1);
-            padding: 2px 8px;
-            border-radius: 4px;
-            display: inline-block;
-            width: fit-content;
-        }
-        
-        .file-remove-btn {
-            width: 32px;
-            height: 32px;
-            border: none;
-            background: var(--error-color);
-            color: white;
-            border-radius: var(--radius-md);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.875rem;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            font-weight: 600;
-        }
-        
-        .file-remove-btn:hover {
-            background: #b91c1c;
-            transform: scale(1.05);
-            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
-        }
-        
-        /* 主功能切换器样式 */
-        .mode-switcher {
-            max-width: 900px;
-            margin: 0 auto 30px;
-            padding: 0 20px;
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-        }
-        
-        .mode-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            padding: 16px 32px;
-            border: 2px solid var(--border-color);
-            background: var(--surface-color);
-            color: var(--text-secondary);
-            border-radius: var(--radius-lg);
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            flex: 1;
-            max-width: 250px;
-        }
-        
-        .mode-btn:hover {
-            border-color: var(--primary-color);
-            color: var(--primary-color);
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
-        }
-        
-        .mode-btn.active {
-            background: var(--primary-color);
-            color: white;
-            border-color: var(--primary-color);
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
-        }
-        
-        .mode-icon {
-            width: 24px;
-            height: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        /* 语音转录界面样式 */
-        .transcription-container {
-            background: var(--surface-color);
-            border-radius: var(--radius-xl);
-            box-shadow: var(--shadow-lg);
-            border: 1px solid var(--border-color);
-            overflow: hidden;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-        
-        .audio-upload-zone {
-            border: 2px dashed var(--border-color);
-            border-radius: var(--radius-lg);
-            padding: 48px 24px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            background: linear-gradient(135deg, var(--background-color) 0%, rgba(248, 250, 252, 0.8) 100%);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .audio-upload-zone::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(99, 102, 241, 0.05) 100%);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-        
-        .audio-upload-zone:hover::before,
-        .audio-upload-zone.dragover::before {
-            opacity: 1;
-        }
-        
-        .audio-upload-zone:hover,
-        .audio-upload-zone.dragover {
-            border-color: var(--primary-color);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.15);
-        }
-        
-        .token-config {
-            display: flex;
-            gap: 20px;
-            margin-bottom: 16px;
-        }
-        
-        .token-option {
-            display: flex;
-            align-items: center;
-        }
-        
-        .token-label {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-            font-weight: 500;
-            color: var(--text-secondary);
-            transition: color 0.2s ease;
-        }
-        
-        .token-label:hover {
-            color: var(--text-primary);
-        }
-        
-        .token-label input[type="radio"] {
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            border: 2px solid var(--border-color);
-            margin: 0;
-            cursor: pointer;
-            accent-color: var(--primary-color);
-        }
-        
-        .transcription-result {
-            margin-top: 20px;
-        }
-        
-        .result-actions {
-            display: flex;
-            gap: 12px;
-            margin-top: 16px;
-            flex-wrap: wrap;
-        }
-        
-        .result-actions .btn-secondary {
-            flex: 1;
-            min-width: 140px;
-        }
-        
-        /* 语言切换器样式 */
-        .language-switcher {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 1000;
-        }
-        
-        .language-btn {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 12px;
-            background: var(--surface-color);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            cursor: pointer;
-            font-size: 0.875rem;
-            font-weight: 500;
-            color: var(--text-secondary);
-            transition: all 0.2s ease;
-            box-shadow: var(--shadow-sm);
-        }
-        
-        .language-btn:hover {
-            color: var(--primary-color);
-            border-color: var(--primary-color);
-            box-shadow: var(--shadow-md);
-        }
-        
-        .language-dropdown {
-            position: absolute;
-            top: 100%;
-            right: 0;
-            margin-top: 4px;
-            background: var(--surface-color);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            box-shadow: var(--shadow-lg);
-            min-width: 120px;
-            display: none;
-        }
-        
-        .language-dropdown.show {
-            display: block;
-        }
-        
-        .language-option {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 12px;
-            cursor: pointer;
-            font-size: 0.875rem;
-            color: var(--text-secondary);
-            transition: background-color 0.2s ease;
-        }
-        
-        .language-option:hover {
-            background: var(--background-color);
-            color: var(--text-primary);
-        }
-        
-        .language-option.active {
-            background: var(--primary-color);
-            color: white;
-        }
-        
-        @media (max-width: 768px) {
-            .container {
-                padding: 16px;
-            }
-            
-            .header {
-                padding: 30px 20px;
-            }
-            
-            .header h1 {
-                font-size: 2rem;
-            }
-            
-            .form-container {
-                padding: 24px;
-            }
-            
-            .controls-grid {
-                grid-template-columns: 1fr;
-                gap: 16px;
-            }
-            
-            .promotion-content {
-                grid-template-columns: 1fr;
-                text-align: center;
-                gap: 20px;
-            }
-            
-            .qr-code {
-                margin: 0 auto;
-            }
-            
-            .input-method-tabs {
-                gap: 2px;
-                padding: 2px;
-            }
-            
-            .tab-btn {
-                padding: 12px 16px;
-                font-size: 0.85rem;
-                gap: 8px;
-            }
-            
-            .tab-btn .tab-icon {
-                width: 18px;
-                height: 18px;
-            }
-            
-            .file-drop-zone {
-                padding: 32px 16px;
-            }
-            
-            .file-drop-icon {
-                width: 56px;
-                height: 56px;
-            }
-            
-            .file-info {
-                padding: 16px;
-                flex-direction: column;
-                gap: 12px;
-                align-items: flex-start;
-            }
-            
-            .file-remove-btn {
-                align-self: flex-end;
-            }
-            
-            /* 移动端模式切换器样式 */
-            .mode-switcher {
-                padding: 0 16px;
-                margin-bottom: 20px;
-                flex-direction: column;
-                gap: 12px;
-            }
-            
-            .mode-btn {
-                max-width: none;
-                padding: 14px 20px;
-                font-size: 0.9rem;
-                gap: 8px;
-            }
-            
-            .mode-icon {
-                width: 20px;
-                height: 20px;
-            }
-            
-            /* 移动端语音转录界面样式 */
-            .audio-upload-zone {
-                padding: 32px 16px;
-            }
-            
-            .token-config {
-                flex-direction: column;
-                gap: 12px;
-            }
-            
-            .result-actions {
-                flex-direction: column;
-            }
-            
-            .result-actions .btn-secondary {
-                min-width: auto;
-            }
-        }
-    </style>
-</head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoiceCraft - AI 语音工作台</title>
+<meta name="description" content="免费在线配音工具：基于 Microsoft Edge TTS 的文字转语音与 SenseVoice 语音转文字，支持 21 种中文音色与 MP3 下载。">
+<style>
+:root{
+  --vc-bg:#0d1017; --vc-surface:#141926; --vc-raised:#1b2232; --vc-line:#273049;
+  --vc-line-soft:#1e2536; --vc-text:#e9edf6; --vc-muted:#98a2ba; --vc-faint:#6b7590;
+  --vc-accent:#4f7cff; --vc-accent-hover:#3f6cf2; --vc-accent-ink:#ffffff;
+  --vc-teal:#38bdf8; --vc-ok:#34d399; --vc-warn:#f5b04c; --vc-err:#f27d7d;
+  --vc-accent-soft:rgba(79,124,255,.13); --vc-ok-soft:rgba(52,211,153,.12);
+  --vc-warn-soft:rgba(245,176,76,.12); --vc-err-soft:rgba(242,125,125,.12);
+  --vc-gap:18px; --vc-radius:14px;
+}
+:root.vc-light{
+  --vc-bg:#f2f4f9; --vc-surface:#ffffff; --vc-raised:#f7f9fd; --vc-line:#d9dfec;
+  --vc-line-soft:#e7ebf4; --vc-text:#17203a; --vc-muted:#5b6780; --vc-faint:#8a93ab;
+  --vc-accent:#3763eb; --vc-accent-hover:#2b55d8; --vc-accent-ink:#ffffff;
+  --vc-teal:#0e9fd8; --vc-ok:#0d9f6e; --vc-warn:#c07f16; --vc-err:#d64545;
+  --vc-accent-soft:rgba(55,99,235,.10); --vc-ok-soft:rgba(13,159,110,.10);
+  --vc-warn-soft:rgba(192,127,22,.12); --vc-err-soft:rgba(214,69,69,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--vc-bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}
+#vcApp{
+  max-width:1180px;margin:0 auto;color:var(--vc-text);
+  font-size:14px;line-height:1.55;padding:20px;position:relative;
+}
+#vcApp button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#vcApp input,#vcApp select,#vcApp textarea{font:inherit;color:inherit}
+#vcApp :focus-visible{outline:2px solid var(--vc-accent);outline-offset:2px;border-radius:6px}
+#vcApp svg{display:block;flex:none}
+#vcApp a{color:inherit;text-decoration:none}
+
+/* ===== 顶栏 ===== */
+#vcApp .vc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:var(--vc-gap)}
+#vcApp .vc-brand{display:flex;align-items:center;gap:12px}
+#vcApp .vc-logo{width:42px;height:42px;border-radius:12px;background:var(--vc-accent);display:flex;align-items:center;justify-content:center;color:var(--vc-accent-ink)}
+#vcApp .vc-brand h1{font-size:19px;font-weight:800;letter-spacing:.2px}
+#vcApp .vc-brand .vc-tag{display:block;font-size:12px;color:var(--vc-muted);font-weight:500}
+#vcApp .vc-top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#vcApp .vc-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--vc-line);color:var(--vc-muted);background:var(--vc-surface);white-space:nowrap}
+#vcApp .vc-pill .vc-dot{width:7px;height:7px;border-radius:50%;background:var(--vc-ok)}
+#vcApp .vc-select-mini{background:var(--vc-surface);border:1px solid var(--vc-line);border-radius:8px;padding:5px 8px;font-size:12px;color:var(--vc-text)}
+
+/* ===== 模式切换 ===== */
+#vcApp .vc-modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--vc-surface);border:1px solid var(--vc-line);border-radius:14px;padding:6px;margin-bottom:var(--vc-gap)}
+#vcApp .vc-mode{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 14px;border-radius:10px;color:var(--vc-muted);font-weight:600;transition:background .18s,color .18s}
+#vcApp .vc-mode:hover{color:var(--vc-text)}
+#vcApp .vc-mode[aria-selected="true"]{background:var(--vc-accent);color:var(--vc-accent-ink)}
+#vcApp .vc-mode small{display:block;font-size:11px;font-weight:500;opacity:.8}
+#vcApp .vc-mode .vc-mode-text{text-align:left;line-height:1.3}
+
+/* ===== 布局与卡片 ===== */
+#vcApp .vc-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:var(--vc-gap);align-items:start}
+#vcApp .vc-card{background:var(--vc-surface);border:1px solid var(--vc-line);border-radius:var(--vc-radius);padding:18px}
+#vcApp .vc-card + .vc-card{margin-top:var(--vc-gap)}
+#vcApp .vc-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+#vcApp .vc-card-title{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700}
+#vcApp .vc-card-title svg{color:var(--vc-accent)}
+#vcApp .vc-step{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:var(--vc-accent-soft);color:var(--vc-accent);font-size:12px;font-weight:700}
+
+/* ===== 子标签 ===== */
+#vcApp .vc-seg{display:inline-flex;gap:4px;background:var(--vc-raised);border:1px solid var(--vc-line-soft);border-radius:10px;padding:4px}
+#vcApp .vc-seg button{padding:6px 12px;border-radius:7px;font-size:12.5px;font-weight:600;color:var(--vc-muted)}
+#vcApp .vc-seg button[aria-selected="true"],#vcApp .vc-seg button[aria-pressed="true"]{background:var(--vc-accent);color:var(--vc-accent-ink)}
+
+/* ===== 文本输入 ===== */
+#vcApp .vc-textarea{width:100%;min-height:190px;resize:vertical;background:var(--vc-raised);border:1px solid var(--vc-line);border-radius:12px;padding:14px;color:var(--vc-text);font-size:14.5px;line-height:1.7}
+#vcApp .vc-textarea::placeholder{color:var(--vc-faint)}
+#vcApp .vc-textarea:focus{border-color:var(--vc-accent);outline:none;box-shadow:0 0 0 3px var(--vc-accent-soft)}
+#vcApp .vc-text-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
+#vcApp .vc-meta-left{display:flex;gap:8px;flex-wrap:wrap}
+#vcApp .vc-chip{font-size:12px;color:var(--vc-muted);background:var(--vc-raised);border:1px solid var(--vc-line-soft);border-radius:999px;padding:4px 10px;font-variant-numeric:tabular-nums}
+#vcApp .vc-chip b{color:var(--vc-text);font-weight:700}
+#vcApp .vc-samples{display:flex;gap:6px;flex-wrap:wrap}
+#vcApp .vc-sample{font-size:12px;color:var(--vc-accent);border:1px solid var(--vc-line);border-radius:999px;padding:4px 11px;background:transparent}
+#vcApp .vc-sample:hover{background:var(--vc-accent-soft)}
+#vcApp .vc-text-actions{display:flex;gap:8px;margin-top:10px}
+#vcApp .vc-ghost{font-size:12.5px;color:var(--vc-muted);border:1px solid var(--vc-line);border-radius:8px;padding:5px 11px;background:var(--vc-surface)}
+#vcApp .vc-ghost:hover{color:var(--vc-text);border-color:var(--vc-faint)}
+#vcApp .vc-note{font-size:12px;color:var(--vc-faint);margin-top:8px}
+#vcApp .vc-alert{display:none;margin-top:10px;font-size:13px;border-radius:10px;padding:10px 12px;border:1px solid;line-height:1.5}
+#vcApp .vc-alert.show{display:block}
+#vcApp .vc-alert.err{color:var(--vc-err);background:var(--vc-err-soft);border-color:var(--vc-err)}
+#vcApp .vc-alert.warn{color:var(--vc-warn);background:var(--vc-warn-soft);border-color:var(--vc-warn)}
+#vcApp .vc-alert.ok{color:var(--vc-ok);background:var(--vc-ok-soft);border-color:var(--vc-ok)}
+
+/* ===== 上传区 ===== */
+#vcApp .vc-drop{border:1.5px dashed var(--vc-line);border-radius:12px;background:var(--vc-raised);padding:30px 18px;text-align:center;cursor:pointer;transition:border-color .18s,background .18s;width:100%}
+#vcApp .vc-drop:hover,#vcApp .vc-drop.drag{border-color:var(--vc-accent);background:var(--vc-accent-soft)}
+#vcApp .vc-drop .vc-drop-icon{width:46px;height:46px;margin:0 auto 10px;border-radius:12px;background:var(--vc-accent-soft);color:var(--vc-accent);display:flex;align-items:center;justify-content:center}
+#vcApp .vc-drop strong{display:block;font-size:14px;margin-bottom:4px}
+#vcApp .vc-drop span{font-size:12px;color:var(--vc-muted)}
+#vcApp .vc-file-row{display:flex;align-items:center;gap:10px;background:var(--vc-raised);border:1px solid var(--vc-line-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+#vcApp .vc-file-row .vc-file-ic{color:var(--vc-accent)}
+#vcApp .vc-file-name{font-size:13px;font-weight:600;word-break:break-all}
+#vcApp .vc-file-size{font-size:12px;color:var(--vc-muted);font-variant-numeric:tabular-nums}
+#vcApp .vc-file-x{margin-left:auto;color:var(--vc-muted);border-radius:6px;padding:4px}
+#vcApp .vc-file-x:hover{color:var(--vc-err)}
+
+/* ===== 音色选择 ===== */
+#vcApp .vc-voice-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+#vcApp .vc-search{flex:1;min-width:150px;display:flex;align-items:center;gap:7px;background:var(--vc-raised);border:1px solid var(--vc-line);border-radius:9px;padding:7px 10px;color:var(--vc-muted)}
+#vcApp .vc-search input{flex:1;min-width:0;background:none;border:0;outline:none;font-size:13px;color:var(--vc-text)}
+#vcApp .vc-search input::placeholder{color:var(--vc-faint)}
+#vcApp .vc-filter{display:inline-flex;gap:4px;background:var(--vc-raised);border:1px solid var(--vc-line-soft);border-radius:9px;padding:3px}
+#vcApp .vc-filter button{padding:4px 11px;border-radius:6px;font-size:12px;font-weight:600;color:var(--vc-muted)}
+#vcApp .vc-filter button[aria-pressed="true"]{background:var(--vc-accent);color:var(--vc-accent-ink)}
+#vcApp .vc-voice-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;max-height:228px;overflow:auto;padding-right:4px}
+#vcApp .vc-voice{display:flex;align-items:center;gap:9px;text-align:left;border:1px solid var(--vc-line-soft);background:var(--vc-raised);border-radius:10px;padding:8px 10px;transition:border-color .15s,background .15s;min-height:52px}
+#vcApp .vc-voice:hover{border-color:var(--vc-faint)}
+#vcApp .vc-voice[aria-pressed="true"]{border-color:var(--vc-accent);background:var(--vc-accent-soft)}
+#vcApp .vc-avatar{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex:none}
+#vcApp .vc-avatar.f{background:#b0568f}
+#vcApp .vc-avatar.m{background:#3d74c4}
+:root.vc-light .vc-avatar.f{background:#c06a9f}
+:root.vc-light .vc-avatar.m{background:#4a7fd0}
+#vcApp .vc-vname{font-size:13px;font-weight:700;line-height:1.25}
+#vcApp .vc-vdesc{font-size:11px;color:var(--vc-muted)}
+#vcApp .vc-voice[aria-pressed="true"] .vc-vname{color:var(--vc-accent)}
+#vcApp .vc-empty{grid-column:1/-1;text-align:center;color:var(--vc-muted);padding:22px 10px;font-size:13px}
+#vcApp .vc-empty button{color:var(--vc-accent);font-weight:600;text-decoration:underline}
+#vcApp .vc-voice-count{font-size:12px;color:var(--vc-faint);margin-top:8px;font-variant-numeric:tabular-nums}
+</style>
+</head><style>
+/* ===== 参数调节 ===== */
+#vcApp .vc-param{margin-bottom:14px}
+#vcApp .vc-param:last-of-type{margin-bottom:0}
+#vcApp .vc-param-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+#vcApp .vc-param-head label{font-size:13px;font-weight:600;color:var(--vc-text)}
+#vcApp .vc-param-head output{font-size:12.5px;font-weight:700;color:var(--vc-accent);font-variant-numeric:tabular-nums;background:var(--vc-accent-soft);padding:2px 9px;border-radius:999px}
+#vcApp input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer}
+#vcApp input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:var(--vc-line)}
+#vcApp input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;background:var(--vc-accent);margin-top:-5.5px;border:3px solid var(--vc-surface);box-shadow:0 0 0 1px var(--vc-accent)}
+#vcApp input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:var(--vc-line)}
+#vcApp input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:var(--vc-accent);border:3px solid var(--vc-surface);box-shadow:0 0 0 1px var(--vc-accent)}
+#vcApp .vc-range-marks{display:flex;justify-content:space-between;font-size:11px;color:var(--vc-faint);margin-top:2px;font-variant-numeric:tabular-nums}
+#vcApp .vc-style-select{width:100%;background:var(--vc-raised);border:1px solid var(--vc-line);border-radius:9px;padding:9px 10px;font-size:13.5px;color:var(--vc-text)}
+#vcApp .vc-style-row{display:flex;align-items:center;gap:8px;margin-top:6px}
+#vcApp .vc-reset{font-size:12px;color:var(--vc-muted);text-decoration:underline}
+#vcApp .vc-reset:hover{color:var(--vc-accent)}
+
+/* ===== 生成按钮与进度 ===== */
+#vcApp .vc-generate{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;background:var(--vc-accent);color:var(--vc-accent-ink);font-size:15px;font-weight:700;border-radius:12px;padding:13px;margin-top:16px;transition:background .18s,transform .12s}
+#vcApp .vc-generate:hover:not(:disabled){background:var(--vc-accent-hover)}
+#vcApp .vc-generate:active:not(:disabled){transform:scale(.99)}
+#vcApp .vc-generate:disabled{opacity:.55;cursor:not-allowed}
+#vcApp .vc-progress{margin-top:14px}
+#vcApp .vc-progress-track{height:6px;border-radius:3px;background:var(--vc-line-soft);overflow:hidden}
+#vcApp .vc-progress-bar{height:100%;width:0%;border-radius:3px;background:var(--vc-accent);transition:width .25s}
+#vcApp .vc-progress-text{display:flex;justify-content:space-between;font-size:12px;color:var(--vc-muted);margin-top:6px;font-variant-numeric:tabular-nums}
+#vcApp .vc-spinner{width:15px;height:15px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:vcSpin .8s linear infinite}
+@keyframes vcSpin{to{transform:rotate(360deg)}}
+
+/* ===== 播放器 ===== */
+#vcApp .vc-player-empty{text-align:center;color:var(--vc-faint);padding:30px 12px;font-size:13px}
+#vcApp .vc-player-empty svg{margin:0 auto 10px;color:var(--vc-line)}
+#vcApp .vc-now{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+#vcApp .vc-cover{width:52px;height:52px;border-radius:12px;background:var(--vc-accent-soft);color:var(--vc-accent);display:flex;align-items:center;justify-content:center;flex:none}
+#vcApp .vc-now-title{font-size:14px;font-weight:700;line-height:1.35;word-break:break-all}
+#vcApp .vc-now-sub{font-size:12px;color:var(--vc-muted)}
+#vcApp .vc-wave{display:flex;align-items:flex-end;gap:2.5px;height:56px;padding:4px 0;cursor:pointer;border-radius:8px}
+#vcApp .vc-wave i{flex:1;min-width:2px;border-radius:2px;background:var(--vc-line);transition:background .15s;transform-origin:bottom}
+#vcApp .vc-wave i.on{background:var(--vc-accent)}
+#vcApp .vc-wave.playing i.on{animation:vcPulse 1s ease-in-out infinite alternate}
+@keyframes vcPulse{from{transform:scaleY(.82)}to{transform:scaleY(1)}}
+#vcApp .vc-time{display:flex;justify-content:space-between;font-size:12px;color:var(--vc-muted);font-variant-numeric:tabular-nums;margin-top:4px}
+#vcApp .vc-player-controls{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+#vcApp .vc-play{width:46px;height:46px;border-radius:50%;background:var(--vc-accent);color:var(--vc-accent-ink);display:flex;align-items:center;justify-content:center;flex:none}
+#vcApp .vc-play:hover{background:var(--vc-accent-hover)}
+#vcApp .vc-mini{width:36px;height:36px;border-radius:10px;border:1px solid var(--vc-line);color:var(--vc-muted);display:flex;align-items:center;justify-content:center;background:var(--vc-surface)}
+#vcApp .vc-mini:hover{color:var(--vc-text);border-color:var(--vc-faint)}
+#vcApp .vc-download{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--vc-ok);border:1px solid var(--vc-ok);background:var(--vc-ok-soft);border-radius:9px;padding:8px 13px}
+#vcApp .vc-download:hover{filter:brightness(1.1)}
+#vcApp .vc-sim-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--vc-warn);background:var(--vc-warn-soft);border:1px solid var(--vc-warn);border-radius:999px;padding:2px 9px;margin-left:8px}
+
+/* ===== 历史列表 ===== */
+#vcApp .vc-history-list{display:flex;flex-direction:column;gap:8px;max-height:220px;overflow:auto;padding-right:4px}
+#vcApp .vc-hwrap{display:flex;gap:6px;align-items:stretch}
+#vcApp .vc-hwrap .vc-hitem{flex:1;min-width:0}
+#vcApp .vc-hwrap .vc-h-del{align-self:center;border:1px solid var(--vc-line-soft);background:var(--vc-raised)}
+#vcApp .vc-hitem{display:flex;align-items:center;gap:10px;border:1px solid var(--vc-line-soft);background:var(--vc-raised);border-radius:10px;padding:9px 11px;text-align:left;width:100%}
+#vcApp .vc-hitem:hover{border-color:var(--vc-faint)}
+#vcApp .vc-hitem.active{border-color:var(--vc-accent);background:var(--vc-accent-soft)}
+#vcApp .vc-hitem.active .vc-h-title{color:var(--vc-accent)}
+#vcApp .vc-hitem .vc-avatar{width:26px;height:26px;font-size:11px}
+#vcApp .vc-h-text{min-width:0;flex:1}
+#vcApp .vc-h-title{display:inline-block;max-width:100%;vertical-align:bottom;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vcApp .vc-h-meta{font-size:11px;color:var(--vc-muted);font-variant-numeric:tabular-nums}
+#vcApp .vc-h-dur{font-size:11.5px;color:var(--vc-muted);font-variant-numeric:tabular-nums;flex:none}
+#vcApp .vc-h-del{color:var(--vc-faint);padding:4px;border-radius:6px;flex:none}
+#vcApp .vc-h-del:hover{color:var(--vc-err)}
+#vcApp .vc-history-empty{font-size:12.5px;color:var(--vc-faint);text-align:center;padding:14px 8px}
+#vcApp .vc-link-danger{font-size:12px;color:var(--vc-muted);text-decoration:underline}
+#vcApp .vc-link-danger:hover{color:var(--vc-err)}
+
+/* ===== STT ===== */
+#vcApp .vc-token-row{display:flex;flex-direction:column;gap:10px}
+#vcApp .vc-token-input{width:100%;background:var(--vc-raised);border:1px solid var(--vc-line);border-radius:9px;padding:9px 12px;font-size:13px;color:var(--vc-text);font-family:ui-monospace,Consolas,monospace}
+#vcApp .vc-token-input:focus{border-color:var(--vc-accent);outline:none}
+#vcApp .vc-model-note{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--vc-muted);background:var(--vc-raised);border:1px solid var(--vc-line-soft);border-radius:9px;padding:9px 12px;margin-top:12px}
+#vcApp .vc-model-note svg{color:var(--vc-teal)}
+#vcApp .vc-result-text{width:100%;min-height:170px;resize:vertical;background:var(--vc-raised);border:1px solid var(--vc-line);border-radius:12px;padding:14px;font-size:14px;line-height:1.8;color:var(--vc-text)}
+#vcApp .vc-result-text:focus{border-color:var(--vc-accent);outline:none}
+#vcApp .vc-result-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#vcApp .vc-btn-sm{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;border:1px solid var(--vc-line);border-radius:8px;padding:7px 12px;color:var(--vc-text);background:var(--vc-surface)}
+#vcApp .vc-btn-sm:hover{border-color:var(--vc-accent);color:var(--vc-accent)}
+#vcApp .vc-btn-sm.primary{background:var(--vc-accent);border-color:var(--vc-accent);color:var(--vc-accent-ink)}
+#vcApp .vc-btn-sm.primary:hover{background:var(--vc-accent-hover)}
+#vcApp .vc-stt-empty{text-align:center;color:var(--vc-faint);padding:26px 12px;font-size:13px}
+#vcApp .vc-stt-empty svg{margin:0 auto 10px;color:var(--vc-line)}
+
+/* ===== 底部与提示 ===== */
+#vcApp .vc-footer{margin-top:var(--vc-gap);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--vc-faint)}
+#vcApp .vc-footer .vc-feats{display:flex;gap:14px;flex-wrap:wrap}
+#vcApp .vc-footer .vc-feat{display:inline-flex;align-items:center;gap:5px}
+#vcApp .vc-footer .vc-feat svg{color:var(--vc-ok)}
+#vcApp [hidden]{display:none !important}
+#vcApp .vc-toast{position:absolute;top:14px;right:14px;z-index:30;max-width:320px;font-size:12.5px;padding:9px 13px;border-radius:10px;border:1px solid var(--vc-line);background:var(--vc-raised);color:var(--vc-text);box-shadow:0 6px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}
+
+/* ===== 响应式 ===== */
+@media (max-width:860px){
+  #vcApp .vc-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  #vcApp{padding:14px}
+  #vcApp .vc-modes{grid-template-columns:1fr}
+  #vcApp .vc-brand h1{font-size:17px}
+  #vcApp .vc-voice-grid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));max-height:200px}
+  #vcApp .vc-download{margin-left:0;width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  #vcApp .vc-wave.playing i.on{animation:none}
+  #vcApp *{transition:none !important}
+}
+</style>
 <body>
-    <!-- 语言切换器 -->
-    <div class="language-switcher">
-        <div class="language-btn" id="languageBtn">
-            <span id="currentLangFlag">🌐</span>
-            <span id="currentLangName" data-i18n="lang.current">English</span>
-            <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
-                <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/>
-            </svg>
+<div id="vcApp">
+
+<!-- ===== 顶栏 ===== -->
+<header class="vc-top">
+  <div class="vc-brand">
+    <span class="vc-logo" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18"/><path d="M7 8v8"/><path d="M17 8v8"/><path d="M3 11v2"/><path d="M21 11v2"/></svg>
+    </span>
+    <div>
+      <h1>VoiceCraft</h1>
+      <span class="vc-tag">AI 语音工作台 · 基于 Microsoft Edge TTS</span>
+    </div>
+  </div>
+  <div class="vc-top-right">
+    <span class="vc-pill"><span class="vc-dot"></span>Edge TTS 已就绪 · 免费无限制</span>
+    <label class="vc-pill" for="vcLang" style="gap:4px">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+      <select id="vcLang" class="vc-select-mini" aria-label="界面语言" style="border:0;background:transparent;padding:0">
+        <option value="zh" selected>简体中文</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="ru">Русский</option>
+      </select>
+    </label>
+    <button type="button" class="vc-mini" id="vcThemeBtn" aria-label="切换深浅色主题" title="切换深浅色主题">
+      <svg id="vcThemeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ===== 模式切换 ===== -->
+<div class="vc-modes" role="tablist" aria-label="功能模式" id="vcModeTabs">
+  <button type="button" class="vc-mode" role="tab" id="vcTabTts" aria-controls="vcPanelTts" aria-selected="true">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></svg>
+    <span class="vc-mode-text">文字转语音<small>TTS · 21 种中文音色</small></span>
+  </button>
+  <button type="button" class="vc-mode" role="tab" id="vcTabStt" aria-controls="vcPanelStt" aria-selected="false">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M15 14l3 3 3-3"/></svg>
+    <span class="vc-mode-text">语音转文字<small>STT · SenseVoice 高精度识别</small></span>
+  </button>
+</div><!-- ===== TTS 面板 ===== -->
+<section id="vcPanelTts" role="tabpanel" aria-labelledby="vcTabTts">
+  <div class="vc-grid">
+    <div><!-- 左列：文本 + 音色 -->
+      <div class="vc-card">
+        <div class="vc-card-head">
+          <span class="vc-card-title"><span class="vc-step">1</span>输入文本</span>
+          <div class="vc-seg" role="tablist" aria-label="输入方式" id="vcInputTabs">
+            <button type="button" role="tab" id="vcTabType" aria-controls="vcInputType" aria-selected="true">手动输入</button>
+            <button type="button" role="tab" id="vcTabTxt" aria-controls="vcInputTxt" aria-selected="false">上传 TXT</button>
+          </div>
         </div>
-        <div class="language-dropdown" id="languageDropdown">
-            <div class="language-option" data-lang="en">
-                <span>🇺🇸</span>
-                <span data-i18n="lang.en">English</span>
+        <div id="vcInputType" role="tabpanel" aria-labelledby="vcTabType">
+          <textarea id="vcText" class="vc-textarea" placeholder="请输入或粘贴要转换的文字，支持长文本自动分段合成…" aria-label="待转换文本"></textarea>
+          <div class="vc-text-meta">
+            <div class="vc-meta-left">
+              <span class="vc-chip"><b id="vcCharCount">0</b> 字</span>
+              <span class="vc-chip">预计时长 <b id="vcEstDur">0:00</b></span>
+              <span class="vc-chip">分段 <b id="vcSegCount">0</b></span>
             </div>
-            <div class="language-option" data-lang="zh">
-                <span>🇨🇳</span>
-                <span data-i18n="lang.zh">中文</span>
+            <div class="vc-samples" aria-label="示例文案">
+              <button type="button" class="vc-sample" data-sample="intro">产品介绍</button>
+              <button type="button" class="vc-sample" data-sample="news">新闻播报</button>
+              <button type="button" class="vc-sample" data-sample="lesson">课件讲解</button>
             </div>
-            <div class="language-option" data-lang="ja">
-                <span>🇯🇵</span>
-                <span data-i18n="lang.ja">日本語</span>
-            </div>
-            <div class="language-option" data-lang="ko">
-                <span>🇰🇷</span>
-                <span data-i18n="lang.ko">한국어</span>
-            </div>
-            <div class="language-option" data-lang="es">
-                <span>🇪🇸</span>
-                <span data-i18n="lang.es">Español</span>
-            </div>
-            <div class="language-option" data-lang="fr">
-                <span>🇫🇷</span>
-                <span data-i18n="lang.fr">Français</span>
-            </div>
-            <div class="language-option" data-lang="de">
-                <span>🇩🇪</span>
-                <span data-i18n="lang.de">Deutsch</span>
-            </div>
-            <div class="language-option" data-lang="ru">
-                <span>🇷🇺</span>
-                <span data-i18n="lang.ru">Русский</span>
-            </div>
+          </div>
+          <div class="vc-text-actions">
+            <button type="button" class="vc-ghost" id="vcPasteBtn">粘贴剪贴板</button>
+            <button type="button" class="vc-ghost" id="vcClearTextBtn">清空</button>
+          </div>
+          <p class="vc-note">超过 1500 字自动分段、分批合成（最多 40 段），与后端策略一致。</p>
         </div>
+        <div id="vcInputTxt" role="tabpanel" aria-labelledby="vcTabTxt" hidden>
+          <button type="button" class="vc-drop" id="vcTxtDrop">
+            <span class="vc-drop-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span>
+            <strong>拖拽 TXT 文件到此处，或点击选择</strong>
+            <span>仅支持 .txt 文本文件（UTF-8）· 最大 500KB</span>
+          </button>
+          <input type="file" id="vcTxtFile" accept=".txt,text/plain" hidden>
+          <div class="vc-file-row" id="vcTxtInfo" hidden>
+            <svg class="vc-file-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+            <div><div class="vc-file-name" id="vcTxtName"></div><div class="vc-file-size" id="vcTxtSize"></div></div>
+            <button type="button" class="vc-file-x" id="vcTxtRemove" aria-label="移除文件"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+          </div>
+        </div>
+        <div class="vc-alert err" id="vcTextAlert" role="alert"></div>
+      </div>
+
+      <div class="vc-card">
+        <div class="vc-card-head">
+          <span class="vc-card-title"><span class="vc-step">2</span>选择音色</span>
+          <span class="vc-chip" id="vcVoiceSelChip">未选择</span>
+        </div>
+        <div class="vc-voice-tools">
+          <label class="vc-search" for="vcVoiceSearch">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input id="vcVoiceSearch" type="text" placeholder="搜索音色，如：晓晓 / 温柔 / yunxi" autocomplete="off">
+          </label>
+          <div class="vc-filter" role="group" aria-label="按性别筛选" id="vcGenderFilter">
+            <button type="button" data-gender="all" aria-pressed="true">全部</button>
+            <button type="button" data-gender="f" aria-pressed="false">女声</button>
+            <button type="button" data-gender="m" aria-pressed="false">男声</button>
+          </div>
+        </div>
+        <div class="vc-voice-grid" id="vcVoiceGrid" role="group" aria-label="音色列表"></div>
+        <div class="vc-voice-count" id="vcVoiceCount"></div>
+      </div>
     </div>
 
-    <div class="container">
-        <div class="header">
-            <h1 data-i18n="header.title">VoiceCraft</h1>
-            <p class="subtitle" data-i18n="header.subtitle">AI-Powered Voice Processing Platform</p>
-            <div class="features">
-                <div class="feature-item">
-                    <span class="feature-icon">✨</span>
-                    <span data-i18n="header.feature1">20+ Voice Options</span>
-                </div>
-                <div class="feature-item">
-                    <span class="feature-icon">⚡</span>
-                    <span data-i18n="header.feature2">Lightning Fast</span>
-                </div>
-                <div class="feature-item">
-                    <span class="feature-icon">🆓</span>
-                    <span data-i18n="header.feature3">Completely Free</span>
-                </div>
-                <div class="feature-item">
-                    <span class="feature-icon">📱</span>
-                    <span data-i18n="header.feature4">Download Support</span>
-                </div>
-            </div>
+    <div><!-- 右列：参数 + 生成 + 播放器 + 历史 -->
+      <div class="vc-card">
+        <div class="vc-card-head">
+          <span class="vc-card-title"><span class="vc-step">3</span>参数调节</span>
+          <button type="button" class="vc-reset" id="vcParamReset">恢复默认</button>
         </div>
-        
-        <!-- 主功能切换器 -->
-        <div class="mode-switcher">
-            <button type="button" class="mode-btn active" id="ttsMode">
-                <span class="mode-icon">
-                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/>
-                    </svg>
-                </span>
-                <span data-i18n="mode.tts">Text to Speech</span>
+        <div class="vc-param">
+          <div class="vc-param-head"><label for="vcSpeed">语速</label><output id="vcSpeedOut" for="vcSpeed">1.0×</output></div>
+          <input type="range" id="vcSpeed" min="0.5" max="2" step="0.05" value="1">
+          <div class="vc-range-marks"><span>0.5× 慢</span><span>1.0×</span><span>2.0× 快</span></div>
+        </div>
+        <div class="vc-param">
+          <div class="vc-param-head"><label for="vcPitch">音调</label><output id="vcPitchOut" for="vcPitch">0 Hz</output></div>
+          <input type="range" id="vcPitch" min="-50" max="50" step="1" value="0">
+          <div class="vc-range-marks"><span>-50 低沉</span><span>0</span><span>+50 高亢</span></div>
+        </div>
+        <div class="vc-param">
+          <div class="vc-param-head"><label for="vcVolume">音量</label><output id="vcVolumeOut" for="vcVolume">100%</output></div>
+          <input type="range" id="vcVolume" min="0" max="2" step="0.05" value="1">
+          <div class="vc-range-marks"><span>0% 静音</span><span>100%</span><span>200% 增强</span></div>
+        </div>
+        <div class="vc-param">
+          <div class="vc-param-head"><label for="vcStyle">语音风格</label></div>
+          <select id="vcStyle" class="vc-style-select">
+            <option value="general" selected>通用风格</option>
+            <option value="assistant">智能助手</option>
+            <option value="chat">聊天对话</option>
+            <option value="customerservice">客服专业</option>
+            <option value="newscast">新闻播报</option>
+            <option value="affectionate">亲切温暖</option>
+            <option value="calm">平静舒缓</option>
+            <option value="cheerful">愉快欢乐</option>
+            <option value="gentle">温和柔美</option>
+            <option value="lyrical">抒情诗意</option>
+            <option value="serious">严肃正式</option>
+          </select>
+          <div class="vc-style-row"><span class="vc-note" id="vcStyleHint" style="margin-top:0">风格效果因音色而异，晓晓、云希等支持最完整。</span></div>
+        </div>
+        <button type="button" class="vc-generate" id="vcGenerateBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></svg>
+          <span id="vcGenerateLabel">开始生成语音</span>
+        </button>
+        <div class="vc-progress" id="vcProgress" hidden>
+          <div class="vc-progress-track"><div class="vc-progress-bar" id="vcProgressBar"></div></div>
+          <div class="vc-progress-text"><span id="vcProgressStage">准备中…</span><span id="vcProgressPct">0%</span></div>
+        </div>
+        <div class="vc-alert err" id="vcGenAlert" role="alert"></div>
+      </div>
+
+      <div class="vc-card" id="vcPlayerCard">
+        <div class="vc-card-head">
+          <span class="vc-card-title"><span class="vc-step">4</span>试听与下载</span>
+          <span class="vc-chip" id="vcPlayerMeta" hidden>MP3 · 24kHz · 48kbps</span>
+        </div>
+        <div class="vc-player-empty" id="vcPlayerEmpty">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 10v4M7 6v12M11 3v18M15 7v10M19 10v4M23 11v2" transform="translate(-1 0)"/></svg>
+          生成后在此试听真实语音，可下载 MP3 文件
+        </div>
+        <div id="vcPlayerBody" hidden>
+          <div class="vc-now">
+            <span class="vc-cover"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+            <div style="min-width:0">
+              <div class="vc-now-title" id="vcNowTitle">—</div>
+              <div class="vc-now-sub" id="vcNowSub">—</div>
+            </div>
+          </div>
+          <div class="vc-wave" id="vcWave" role="slider" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"></div>
+          <div class="vc-time"><span id="vcTimeCur">0:00</span><span id="vcTimeTotal">0:00</span></div>
+          <div class="vc-player-controls">
+            <button type="button" class="vc-play" id="vcPlayBtn" aria-label="播放">
+              <svg id="vcPlayIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
             </button>
-            <button type="button" class="mode-btn" id="transcriptionMode">
-                <span class="mode-icon">
-                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M9 9m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/>
-                        <path d="M9 17v4"/>
-                        <path d="M12 13a3 3 0 0 0 3 -3"/>
-                        <path d="M15 9.5v-3a3 3 0 0 0 -3 -3h-1"/>
-                        <path d="M19 8v8"/>
-                        <path d="M17 9v6"/>
-                        <path d="M21 9v6"/>
-                    </svg>
-                </span>
-                <span data-i18n="mode.transcription">Speech to Text</span>
-            </button>
+            <button type="button" class="vc-mini" id="vcBackBtn" aria-label="后退 5 秒" title="后退 5 秒"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg></button>
+            <button type="button" class="vc-mini" id="vcFwdBtn" aria-label="前进 5 秒" title="前进 5 秒"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 17l5-5-5-5M6 17l5-5-5-5"/></svg></button>
+            <a class="vc-download" id="vcDownloadBtn" download="voicecraft.mp3" href="#">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              下载 MP3
+            </a>
+          </div>
+          <audio id="vcAudio" preload="metadata" style="display:none"></audio>
         </div>
-        
-        <div class="main-content">
-            <div class="form-container">
-                <form id="ttsForm">
-                    <!-- 输入方式选择 -->
-                    <div class="form-group">
-                        <label class="form-label">选择输入方式</label>
-                        <div class="input-method-tabs">
-                            <button type="button" class="tab-btn active" id="textInputTab">
-                                <span class="tab-icon">
-                                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
-                                        <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
-                                    </svg>
-                                </span>
-                                <span>手动输入</span>
-                            </button>
-                            <button type="button" class="tab-btn" id="fileUploadTab">
-                                <span class="tab-icon">
-                                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
-                                        <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
-                                    </svg>
-                                </span>
-                                <span>上传文件</span>
-                            </button>
-                        </div>
-                    </div>
+      </div>
 
-                    <!-- 手动输入区域 -->
-                    <div class="form-group" id="textInputArea">
-                        <label class="form-label" for="text">输入文本</label>
-                        <textarea class="form-textarea" id="text" placeholder="请输入要转换为语音的文本内容，支持中文、英文、数字等..." required></textarea>
-                    </div>
-
-                    <!-- 文件上传区域 -->
-                    <div class="form-group" id="fileUploadArea" style="display: none;">
-                        <label class="form-label" for="fileInput">上传txt文件</label>
-                        <div class="file-upload-container">
-                            <div class="file-drop-zone" id="fileDropZone">
-                                <div class="file-drop-content">
-                                    <div class="file-drop-icon">
-                                        <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24">
-                                            <path d="M12 2L13.09 8.26L19 7L17.74 13.09L24 12L17.74 10.91L19 5L13.09 6.26L12 0L10.91 6.26L5 5L6.26 10.91L0 12L6.26 13.09L5 19L10.91 17.74L12 24L13.09 17.74L19 19L17.74 13.09L24 12Z"/>
-                                            <path d="M14 2H6A2 2 0 0 0 4 4V20A2 2 0 0 0 6 22H18A2 2 0 0 0 20 20V8L14 2M18 20H6V4H13V9H18V20Z"/>
-                                        </svg>
-                                    </div>
-                                    <p class="file-drop-text">拖拽txt文件到此处，或点击选择文件</p>
-                                    <p class="file-drop-hint">支持txt格式，最大500KB</p>
-                                </div>
-                                <input type="file" id="fileInput" accept=".txt,text/plain" style="display: none;">
-                            </div>
-                            <div class="file-info" id="fileInfo" style="display: none;">
-                                <div class="file-details">
-                                    <span class="file-name" id="fileName"></span>
-                                    <span class="file-size" id="fileSize"></span>
-                                </div>
-                                <button type="button" class="file-remove-btn" id="fileRemoveBtn">✕</button>
-                            </div>
-                        </div>
-                    </div>
-                
-                    <div class="controls-grid">
-                        <div class="form-group">
-                            <label class="form-label" for="voice">语音选择</label>
-                            <select class="form-select" id="voice">
-                                <option value="zh-CN-XiaoxiaoNeural">晓晓 (女声·温柔)</option>
-                                <option value="zh-CN-YunxiNeural">云希 (男声·清朗)</option>
-                                <option value="zh-CN-YunyangNeural">云扬 (男声·阳光)</option>
-                                <option value="zh-CN-XiaoyiNeural">晓伊 (女声·甜美)</option>
-                                <option value="zh-CN-YunjianNeural">云健 (男声·稳重)</option>
-                                <option value="zh-CN-XiaochenNeural">晓辰 (女声·知性)</option>
-                                <option value="zh-CN-XiaohanNeural">晓涵 (女声·优雅)</option>
-                                <option value="zh-CN-XiaomengNeural">晓梦 (女声·梦幻)</option>
-                                <option value="zh-CN-XiaomoNeural">晓墨 (女声·文艺)</option>
-                                <option value="zh-CN-XiaoqiuNeural">晓秋 (女声·成熟)</option>
-                                <option value="zh-CN-XiaoruiNeural">晓睿 (女声·智慧)</option>
-                                <option value="zh-CN-XiaoshuangNeural">晓双 (女声·活泼)</option>
-                                <option value="zh-CN-XiaoxuanNeural">晓萱 (女声·清新)</option>
-                                <option value="zh-CN-XiaoyanNeural">晓颜 (女声·柔美)</option>
-                                <option value="zh-CN-XiaoyouNeural">晓悠 (女声·悠扬)</option>
-                                <option value="zh-CN-XiaozhenNeural">晓甄 (女声·端庄)</option>
-                                <option value="zh-CN-YunfengNeural">云枫 (男声·磁性)</option>
-                                <option value="zh-CN-YunhaoNeural">云皓 (男声·豪迈)</option>
-                                <option value="zh-CN-YunxiaNeural">云夏 (男声·热情)</option>
-                                <option value="zh-CN-YunyeNeural">云野 (男声·野性)</option>
-                                <option value="zh-CN-YunzeNeural">云泽 (男声·深沉)</option>
-                            </select>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label class="form-label" for="speed">语速调节</label>
-                            <select class="form-select" id="speed">
-                                <option value="0.5">🐌 很慢</option>
-                                <option value="0.75">🚶 慢速</option>
-                                <option value="1.0" selected>⚡ 正常</option>
-                                <option value="1.25">🏃 快速</option>
-                                <option value="1.5">🚀 很快</option>
-                                <option value="2.0">💨 极速</option>
-                            </select>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label class="form-label" for="pitch">音调高低</label>
-                            <select class="form-select" id="pitch">
-                                <option value="-50">📉 很低沉</option>
-                                <option value="-25">📊 低沉</option>
-                                <option value="0" selected>🎵 标准</option>
-                                <option value="25">📈 高亢</option>
-                                <option value="50">🎶 很高亢</option>
-                            </select>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label class="form-label" for="style">语音风格</label>
-                            <select class="form-select" id="style">
-                                <option value="general" selected>🎭 通用风格</option>
-                                <option value="assistant">🤖 智能助手</option>
-                                <option value="chat">💬 聊天对话</option>
-                                <option value="customerservice">📞 客服专业</option>
-                                <option value="newscast">📺 新闻播报</option>
-                                <option value="affectionate">💕 亲切温暖</option>
-                                <option value="calm">😌 平静舒缓</option>
-                                <option value="cheerful">😊 愉快欢乐</option>
-                                <option value="gentle">🌸 温和柔美</option>
-                                <option value="lyrical">🎼 抒情诗意</option>
-                                <option value="serious">🎯 严肃正式</option>
-                            </select>
-                        </div>
-                    </div>
-                    
-                    <button type="submit" class="btn-primary" id="generateBtn">
-                        <span>🎙️</span>
-                        <span>开始生成语音</span>
-                    </button>
-            </form>
-            
-                <div id="result" class="result-container">
-                    <div id="loading" class="loading-container" style="display: none;">
-                        <div class="loading-spinner"></div>
-                        <p class="loading-text" id="loadingText">正在生成语音，请稍候...</p>
-                        <div class="progress-info" id="progressInfo" style="margin-top: 12px; font-size: 0.875rem; color: var(--text-secondary);"></div>
-                    </div>
-                    
-                    <div id="success" style="display: none;">
-                        <audio id="audioPlayer" class="audio-player" controls></audio>
-                        <a id="downloadBtn" class="btn-secondary" download="speech.mp3">
-                            <span>📥</span>
-                            <span>下载音频文件</span>
-                        </a>
-                    </div>
-                    
-                    <div id="error" class="error-message" style="display: none;"></div>
-                </div>
-            </div>
+      <div class="vc-card">
+        <div class="vc-card-head">
+          <span class="vc-card-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>生成历史 <span class="vc-chip" id="vcHistCount">0</span></span>
+          <button type="button" class="vc-link-danger" id="vcHistClear">清空</button>
         </div>
-        
-        <!-- 语音转录界面 -->
-        <div class="transcription-container" id="transcriptionContainer" style="display: none;">
-            <div class="form-container">
-                <form id="transcriptionForm">
-                    <div class="form-group">
-                        <label class="form-label">上传音频文件</label>
-                        <div class="audio-upload-zone" id="audioDropZone">
-                            <div class="file-drop-content">
-                                <div class="file-drop-icon">
-                                    <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24">
-                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/>
-                                        <path d="M14 2v6h6"/>
-                                        <path d="M12 18v-6"/>
-                                        <path d="M9 15l3-3 3 3"/>
-                                    </svg>
-                                </div>
-                                <p class="file-drop-text">拖拽音频文件到此处，或点击选择文件</p>
-                                <p class="file-drop-hint">支持mp3、wav、m4a、flac、aac、ogg、webm、amr、3gp格式，最大10MB</p>
-                            </div>
-                            <input type="file" id="audioFileInput" accept=".mp3,.wav,.m4a,.flac,.aac,.ogg,.webm,.amr,.3gp,audio/*" style="display: none;">
-                        </div>
-                        <div class="file-info" id="audioFileInfo" style="display: none;">
-                            <div class="file-details">
-                                <span class="file-name" id="audioFileName"></span>
-                                <span class="file-size" id="audioFileSize"></span>
-                            </div>
-                            <button type="button" class="file-remove-btn" id="audioFileRemoveBtn">✕</button>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label" for="tokenInput">API Token配置</label>
-                        <div class="token-config">
-                            <div class="token-option">
-                                <label class="token-label">
-                                    <input type="radio" name="tokenOption" value="default" checked>
-                                    <span>使用默认Token</span>
-                                </label>
-                            </div>
-                            <div class="token-option">
-                                <label class="token-label">
-                                    <input type="radio" name="tokenOption" value="custom">
-                                    <span>使用硅基流动自定义Token</span>
-                                </label>
-                            </div>
-                        </div>
-                        <input type="password" class="form-input" id="tokenInput" 
-                               placeholder="输入您的API Token（可选）" style="display: none;">
-                    </div>
-
-                    <button type="submit" class="btn-primary" id="transcribeBtn">
-                        <span>🎧</span>
-                        <span>开始语音转录</span>
-                    </button>
-                </form>
-
-                <div id="transcriptionResult" class="result-container">
-                    <div id="transcriptionLoading" class="loading-container" style="display: none;">
-                        <div class="loading-spinner"></div>
-                        <p class="loading-text" id="transcriptionLoadingText">正在转录音频，请稍候...</p>
-                        <div class="progress-info" id="transcriptionProgressInfo" style="margin-top: 12px; font-size: 0.875rem; color: var(--text-secondary);"></div>
-                    </div>
-                    
-                    <div id="transcriptionSuccess" style="display: none;">
-                        <div class="transcription-result">
-                            <label class="form-label">转录结果</label>
-                            <textarea class="form-textarea" id="transcriptionText" 
-                                      placeholder="转录结果将在这里显示..." readonly></textarea>
-                            <div class="result-actions">
-                                <button type="button" class="btn-secondary" id="copyTranscriptionBtn">
-                                    <span>📋</span>
-                                    <span>复制文本</span>
-                                </button>
-                                <button type="button" class="btn-secondary" id="editTranscriptionBtn">
-                                    <span>✏️</span>
-                                    <span>编辑文本</span>
-                                </button>
-                                <button type="button" class="btn-secondary" id="useForTtsBtn">
-                                    <span>🎙️</span>
-                                    <span>转为语音</span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div id="transcriptionError" class="error-message" style="display: none;"></div>
-                </div>
-            </div>
+        <div class="vc-history-list" id="vcHistoryList"></div>
+        <div class="vc-history-empty" id="vcHistoryEmpty">暂无记录，生成的语音会出现在这里（仅保存在当前页面会话）</div>
+      </div>
+    </div>
+  </div>
+</section><!-- ===== STT 面板 ===== -->
+<section id="vcPanelStt" aria-label="语音转文字" hidden>
+  <div class="vc-grid">
+    <div><!-- 左列：上传 + Token -->
+      <div class="vc-card">
+        <div class="vc-card-head">
+          <span class="vc-card-title"><span class="vc-step">1</span>上传音频</span>
         </div>
-        
-        <!-- 公众号推广组件 -->
-        <div class="wechat-promotion" id="wechatPromotion" style="display: none;">
-            <div class="promotion-header">
-                <h2 class="promotion-title">🎉 生成成功！喜欢这个工具吗？</h2>
-                <p class="promotion-subtitle">关注我们获取更多AI工具和技术分享</p>
-            </div>
-            <div class="promotion-content">
-                <div class="qr-code">
-                    <img src="https://img.996007.icu/file/img1/a48c4eac2f2a99909da5611c3885726.jpg" alt="微信公众号二维码" />
-                </div>
-                <div class="promotion-info">
-                    <h3>关注「一只会飞的旺旺」公众号</h3>
-                    <p>获取更多实用的AI工具、技术教程和独家资源分享</p>
-                    <ul class="benefits-list">
-                        <li>最新AI工具推荐和使用教程</li>
-                        <li>前沿技术解析和实战案例</li>
-                        <li>独家资源和工具源码分享</li>
-                        <li>技术问题答疑和交流社群</li>
-                    </ul>
-                </div>
-            </div>
+        <button type="button" class="vc-drop" id="vcAudioDrop">
+          <span class="vc-drop-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+          <strong>拖拽音频文件到此处，或点击选择</strong>
+          <span>支持 mp3 / wav / m4a / flac / aac / ogg / webm / amr / 3gp · 最大 10MB</span>
+        </button>
+        <input type="file" id="vcAudioFile" accept=".mp3,.wav,.m4a,.flac,.aac,.ogg,.webm,.amr,.3gp,audio/*" hidden>
+        <div class="vc-file-row" id="vcAudioInfo" hidden>
+          <svg class="vc-file-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <div style="min-width:0"><div class="vc-file-name" id="vcAudioName"></div><div class="vc-file-size" id="vcAudioSize"></div></div>
+          <button type="button" class="vc-file-x" id="vcAudioRemove" aria-label="移除音频文件"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
         </div>
+        <div class="vc-alert err" id="vcAudioAlert" role="alert"></div>
+        <div class="vc-model-note">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8z"/></svg>
+          识别模型：FunAudioLLM/SenseVoiceSmall（硅基流动）· 自动选择
+        </div>
+      </div>
+
+      <div class="vc-card">
+        <div class="vc-card-head">
+          <span class="vc-card-title"><span class="vc-step">2</span>Token 配置</span>
+          <div class="vc-seg" role="group" aria-label="Token 来源" id="vcTokenSeg">
+            <button type="button" id="vcTokenDefault" aria-pressed="true">默认 Token</button>
+            <button type="button" id="vcTokenCustom" aria-pressed="false">自定义 Token</button>
+          </div>
+        </div>
+        <div class="vc-token-row">
+          <p class="vc-note" id="vcTokenHint" style="margin-top:0">使用服务内置的默认 Token，无需任何配置，开箱即用。</p>
+          <div id="vcTokenCustomWrap" hidden>
+            <label class="vc-param-head" for="vcTokenInput" style="margin-bottom:6px"><span style="font-size:13px;font-weight:600">硅基流动 API Token</span></label>
+            <input type="password" id="vcTokenInput" class="vc-token-input" placeholder="sk-…" autocomplete="off" aria-label="硅基流动 API Token">
+            <p class="vc-note">Token 仅随本次请求发送到你的 Worker，不会被页面存储。</p>
+          </div>
+        </div>
+        <div class="vc-alert err" id="vcTokenAlert" role="alert"></div>
+        <button type="button" class="vc-generate" id="vcTranscribeBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M15 15l3 3 3-3"/></svg>
+          <span id="vcTranscribeLabel">开始语音转录</span>
+        </button>
+        <div class="vc-progress" id="vcSttProgress" hidden>
+          <div class="vc-progress-track"><div class="vc-progress-bar" id="vcSttProgressBar"></div></div>
+          <div class="vc-progress-text"><span id="vcSttStage">准备中…</span><span id="vcSttPct">0%</span></div>
+        </div>
+      </div>
     </div>
 
-    <script>
-        let selectedFile = null;
-        let currentInputMethod = 'text'; // 'text' or 'file'
-        let currentMode = 'tts'; // 'tts' or 'transcription'
-        let selectedAudioFile = null;
-        let transcriptionToken = null;
-        let currentLanguage = 'en'; // 默认语言
+    <div><!-- 右列：转录结果 -->
+      <div class="vc-card">
+        <div class="vc-card-head">
+          <span class="vc-card-title"><span class="vc-step">3</span>转录结果</span>
+          <span class="vc-chip" id="vcSttModelChip" hidden>SenseVoiceSmall</span>
+        </div>
+        <div class="vc-stt-empty" id="vcSttEmpty">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg>
+          上传音频并开始转录后，识别出的文字会显示在这里，可直接编辑
+        </div>
+        <div id="vcSttBody" hidden>
+          <textarea id="vcSttText" class="vc-result-text" aria-label="转录结果文本"></textarea>
+          <div class="vc-text-meta">
+            <div class="vc-meta-left">
+              <span class="vc-chip"><b id="vcSttChars">0</b> 字</span>
+              <span class="vc-chip">用时 <b id="vcSttTime">—</b></span>
+              <span class="vc-chip">SenseVoiceSmall</span>
+            </div>
+          </div>
+          <div class="vc-result-actions">
+            <button type="button" class="vc-btn-sm" id="vcCopyBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>复制文本</button>
+            <button type="button" class="vc-btn-sm" id="vcTxtDownBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>导出 TXT</button>
+            <button type="button" class="vc-btn-sm primary" id="vcToTtsBtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></svg>转为语音</button>
+          </div>
+          <div class="vc-alert ok" id="vcSttAlert" role="status"></div>
+        </div>
+      </div>
 
-        // 国际化翻译数据
-        const translations = {
-            en: {
-                'page.title': 'VoiceCraft - AI-Powered Voice Processing Platform',
-                'page.description': 'VoiceCraft is an AI-powered platform that converts text to speech and speech to text with 20+ voice options, lightning fast processing, completely free to use.',
-                'page.keywords': 'text to speech,AI voice synthesis,online TTS,voice generator,free voice tools,speech to text,voice transcription',
-                'lang.current': 'English',
-                'lang.en': 'English',
-                'lang.zh': '中文',
-                'lang.ja': '日本語',
-                'lang.ko': '한국어',
-                'lang.es': 'Español',
-                'lang.fr': 'Français',
-                'lang.de': 'Deutsch',
-                'lang.ru': 'Русский',
-                'header.title': 'VoiceCraft',
-                'header.subtitle': 'AI-Powered Voice Processing Platform',
-                'header.feature1': '20+ Voice Options',
-                'header.feature2': 'Lightning Fast',
-                'header.feature3': 'Completely Free',
-                'header.feature4': 'Download Support',
-                'mode.tts': 'Text to Speech',
-                'mode.transcription': 'Speech to Text'
-            },
-            zh: {
-                'page.title': 'VoiceCraft - AI驱动的语音处理平台',
-                'page.description': 'VoiceCraft是一个AI驱动的平台，支持文字转语音和语音转文字，拥有20+种语音选项，闪电般的处理速度，完全免费使用。',
-                'page.keywords': '文字转语音,AI语音合成,在线TTS,语音生成器,免费语音工具,语音转文字,语音转录',
-                'lang.current': '中文',
-                'lang.en': 'English',
-                'lang.zh': '中文',
-                'lang.ja': '日本語',
-                'lang.ko': '한국어',
-                'lang.es': 'Español',
-                'lang.fr': 'Français',
-                'lang.de': 'Deutsch',
-                'lang.ru': 'Русский',
-                'header.title': 'VoiceCraft',
-                'header.subtitle': 'AI驱动的语音处理平台',
-                'header.feature1': '20+种语音选项',
-                'header.feature2': '闪电般快速',
-                'header.feature3': '完全免费',
-                'header.feature4': '支持下载',
-                'mode.tts': '文字转语音',
-                'mode.transcription': '语音转文字'
-            },
-            ja: {
-                'page.title': 'VoiceCraft - AI音声処理プラットフォーム',
-                'page.description': 'VoiceCraftはAI駆動のプラットフォームで、テキスト読み上げと音声テキスト変換に対応。20以上の音声オプション、高速処理、完全無料でご利用いただけます。',
-                'page.keywords': 'テキスト読み上げ,AI音声合成,オンラインTTS,音声ジェネレーター,無料音声ツール,音声テキスト変換,音声転写',
-                'lang.current': '日本語',
-                'lang.en': 'English',
-                'lang.zh': '中文',
-                'lang.ja': '日本語',
-                'lang.ko': '한국어',
-                'lang.es': 'Español',
-                'lang.fr': 'Français',
-                'lang.de': 'Deutsch',
-                'lang.ru': 'Русский',
-                'header.title': 'VoiceCraft',
-                'header.subtitle': 'AI音声処理プラットフォーム',
-                'header.feature1': '20以上の音声オプション',
-                'header.feature2': '高速処理',
-                'header.feature3': '完全無料',
-                'header.feature4': 'ダウンロード対応',
-                'mode.tts': 'テキスト読み上げ',
-                'mode.transcription': '音声テキスト変換'
-            },
-            ko: {
-                'page.title': 'VoiceCraft - AI 음성 처리 플랫폼',
-                'page.description': 'VoiceCraft는 AI 기반 플랫폼으로 텍스트 음성 변환과 음성 텍스트 변환을 지원합니다. 20개 이상의 음성 옵션, 빠른 처리 속도, 완전 무료로 이용하실 수 있습니다.',
-                'page.keywords': '텍스트 음성 변환,AI 음성 합성,온라인 TTS,음성 생성기,무료 음성 도구,음성 텍스트 변환,음성 전사',
-                'lang.current': '한국어',
-                'lang.en': 'English',
-                'lang.zh': '中文',
-                'lang.ja': '日本語',
-                'lang.ko': '한국어',
-                'lang.es': 'Español',
-                'lang.fr': 'Français',
-                'lang.de': 'Deutsch',
-                'lang.ru': 'Русский',
-                'header.title': 'VoiceCraft',
-                'header.subtitle': 'AI 음성 처리 플랫폼',
-                'header.feature1': '20개 이상의 음성 옵션',
-                'header.feature2': '빠른 처리',
-                'header.feature3': '완전 무료',
-                'header.feature4': '다운로드 지원',
-                'mode.tts': '텍스트 음성 변환',
-                'mode.transcription': '음성 텍스트 변환'
-            },
-            es: {
-                'page.title': 'VoiceCraft - Plataforma de Procesamiento de Voz con IA',
-                'page.description': 'VoiceCraft es una plataforma impulsada por IA que convierte texto a voz y voz a texto con más de 20 opciones de voz, procesamiento ultrarrápido, completamente gratis.',
-                'page.keywords': 'texto a voz,síntesis de voz IA,TTS en línea,generador de voz,herramientas de voz gratis,voz a texto,transcripción de voz',
-                'lang.current': 'Español',
-                'lang.en': 'English',
-                'lang.zh': '中文',
-                'lang.ja': '日本語',
-                'lang.ko': '한국어',
-                'lang.es': 'Español',
-                'lang.fr': 'Français',
-                'lang.de': 'Deutsch',
-                'lang.ru': 'Русский',
-                'header.title': 'VoiceCraft',
-                'header.subtitle': 'Plataforma de Procesamiento de Voz con IA',
-                'header.feature1': 'Más de 20 Opciones de Voz',
-                'header.feature2': 'Ultrarrápido',
-                'header.feature3': 'Completamente Gratis',
-                'header.feature4': 'Soporte de Descarga',
-                'mode.tts': 'Texto a Voz',
-                'mode.transcription': 'Voz a Texto'
-            },
-            fr: {
-                'page.title': 'VoiceCraft - Plateforme de Traitement Vocal IA',
-                'page.description': 'VoiceCraft est une plateforme alimentée par IA qui convertit le texte en parole et la parole en texte avec plus de 20 options vocales, traitement ultra-rapide, entièrement gratuit.',
-                'page.keywords': 'texte vers parole,synthèse vocale IA,TTS en ligne,générateur vocal,outils vocaux gratuits,parole vers texte,transcription vocale',
-                'lang.current': 'Français',
-                'lang.en': 'English',
-                'lang.zh': '中文',
-                'lang.ja': '日本語',
-                'lang.ko': '한국어',
-                'lang.es': 'Español',
-                'lang.fr': 'Français',
-                'lang.de': 'Deutsch',
-                'lang.ru': 'Русский',
-                'header.title': 'VoiceCraft',
-                'header.subtitle': 'Plateforme de Traitement Vocal IA',
-                'header.feature1': 'Plus de 20 Options Vocales',
-                'header.feature2': 'Ultra-rapide',
-                'header.feature3': 'Entièrement Gratuit',
-                'header.feature4': 'Support de Téléchargement',
-                'mode.tts': 'Texte vers Parole',
-                'mode.transcription': 'Parole vers Texte'
-            },
-            de: {
-                'page.title': 'VoiceCraft - KI-gestützte Sprachverarbeitungsplattform',
-                'page.description': 'VoiceCraft ist eine KI-gestützte Plattform, die Text in Sprache und Sprache in Text umwandelt, mit über 20 Sprachoptionen, blitzschneller Verarbeitung, völlig kostenlos.',
-                'page.keywords': 'Text zu Sprache,KI-Sprachsynthese,Online-TTS,Sprachgenerator,kostenlose Sprachtools,Sprache zu Text,Sprachtranskription',
-                'lang.current': 'Deutsch',
-                'lang.en': 'English',
-                'lang.zh': '中文',
-                'lang.ja': '日本語',
-                'lang.ko': '한국어',
-                'lang.es': 'Español',
-                'lang.fr': 'Français',
-                'lang.de': 'Deutsch',
-                'lang.ru': 'Русский',
-                'header.title': 'VoiceCraft',
-                'header.subtitle': 'KI-gestützte Sprachverarbeitungsplattform',
-                'header.feature1': 'Über 20 Sprachoptionen',
-                'header.feature2': 'Blitzschnell',
-                'header.feature3': 'Völlig Kostenlos',
-                'header.feature4': 'Download-Unterstützung',
-                'mode.tts': 'Text zu Sprache',
-                'mode.transcription': 'Sprache zu Text'
-            },
-            ru: {
-                'page.title': 'VoiceCraft - ИИ-платформа обработки голоса',
-                'page.description': 'VoiceCraft - это платформа на базе ИИ, которая преобразует текст в речь и речь в текст с более чем 20 голосовыми опциями, молниеносной обработкой, совершенно бесплатно.',
-                'page.keywords': 'текст в речь,ИИ синтез речи,онлайн TTS,генератор голоса,бесплатные голосовые инструменты,речь в текст,транскрипция речи',
-                'lang.current': 'Русский',
-                'lang.en': 'English',
-                'lang.zh': '中文',
-                'lang.ja': '日本語',
-                'lang.ko': '한국어',
-                'lang.es': 'Español',
-                'lang.fr': 'Français',
-                'lang.de': 'Deutsch',
-                'lang.ru': 'Русский',
-                'header.title': 'VoiceCraft',
-                'header.subtitle': 'ИИ-платформа обработки голоса',
-                'header.feature1': 'Более 20 голосовых опций',
-                'header.feature2': 'Молниеносно',
-                'header.feature3': 'Совершенно Бесплатно',
-                'header.feature4': 'Поддержка Загрузки',
-                'mode.tts': 'Текст в Речь',
-                'mode.transcription': 'Речь в Текст'
-            }
-        };
+      <div class="vc-card">
+        <div class="vc-card-head"><span class="vc-card-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>使用提示</span></div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;font-size:12.5px;color:var(--vc-muted)">
+          <li style="display:flex;gap:8px"><span style="color:var(--vc-accent);font-weight:700">·</span>录音环境越安静，识别准确率越高；建议人声清晰、无背景音乐。</li>
+          <li style="display:flex;gap:8px"><span style="color:var(--vc-accent);font-weight:700">·</span>支持中文、英文及中英混合音频，自动检测语种。</li>
+          <li style="display:flex;gap:8px"><span style="color:var(--vc-accent);font-weight:700">·</span>转录完成后可一键「转为语音」，换个音色重新演绎内容。</li>
+          <li style="display:flex;gap:8px"><span style="color:var(--vc-accent);font-weight:700">·</span>默认 Token 为公共额度，高频使用建议配置自己的硅基流动 Token。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 
-        // 国际化功能
-        function detectLanguage() {
-            // 检测浏览器语言
-            const browserLang = navigator.language || navigator.userLanguage;
-            const shortLang = browserLang.split('-')[0];
-            
-            // 检查是否支持该语言
-            if (translations[shortLang]) {
-                return shortLang;
-            }
-            
-            // 默认返回英语
-            return 'en';
-        }
+<!-- ===== 页脚 ===== -->
+<footer class="vc-footer">
+  <div class="vc-feats">
+    <span class="vc-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>完全免费</span>
+    <span class="vc-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>无需注册</span>
+    <span class="vc-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>OpenAI API 兼容</span>
+    <span class="vc-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>边缘计算 · 无数据存储</span>
+  </div>
+  <span>VoiceCraft · Cloudflare Workers + Edge TTS + SenseVoice</span>
+</footer>
 
-        function setLanguage(lang) {
-            currentLanguage = lang;
-            localStorage.setItem('voicecraft-language', lang);
-            
-            // 更新页面语言属性
-            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
-            
-            // 应用翻译
-            applyTranslations();
-            
-            // 更新语言切换器
-            updateLanguageSwitcher();
-        }
+<div class="vc-toast" id="vcToast" role="status"></div>
+</div>
 
-        function applyTranslations() {
-            const langData = translations[currentLanguage];
-            
-            // 更新所有带有 data-i18n 属性的元素
-            document.querySelectorAll('[data-i18n]').forEach(element => {
-                const key = element.getAttribute('data-i18n');
-                if (langData[key]) {
-                    element.textContent = langData[key];
-                }
-            });
-            
-            // 更新 meta 标签
-            document.querySelectorAll('[data-i18n-content]').forEach(element => {
-                const key = element.getAttribute('data-i18n-content');
-                if (langData[key]) {
-                    element.setAttribute('content', langData[key]);
-                }
-            });
-            
-            // 更新页面标题
-            if (langData['page.title']) {
-                document.title = langData['page.title'];
-            }
-        }
+<script>
+(function(){
+'use strict';
+var root=document.getElementById('vcApp');
+function $(id){return document.getElementById(id);}
 
-        function updateLanguageSwitcher() {
-            const langFlags = {
-                'en': '🇺🇸',
-                'zh': '🇨🇳',
-                'ja': '🇯🇵',
-                'ko': '🇰🇷',
-                'es': '🇪🇸',
-                'fr': '🇫🇷',
-                'de': '🇩🇪',
-                'ru': '🇷🇺'
-            };
-            
-            const langData = translations[currentLanguage];
-            document.getElementById('currentLangFlag').textContent = langFlags[currentLanguage];
-            document.getElementById('currentLangName').textContent = langData['lang.current'];
-            
-            // 更新选中状态
-            document.querySelectorAll('.language-option').forEach(option => {
-                option.classList.remove('active');
-                if (option.getAttribute('data-lang') === currentLanguage) {
-                    option.classList.add('active');
-                }
-            });
-        }
+/* ===== 数据：与后端一致的 21 个音色 ===== */
+var VOICES=[
+ {id:'zh-CN-XiaoxiaoNeural',n:'晓晓',g:'f',t:'温柔'},
+ {id:'zh-CN-XiaoyiNeural',n:'晓伊',g:'f',t:'甜美'},
+ {id:'zh-CN-XiaochenNeural',n:'晓辰',g:'f',t:'知性'},
+ {id:'zh-CN-XiaohanNeural',n:'晓涵',g:'f',t:'优雅'},
+ {id:'zh-CN-XiaomengNeural',n:'晓梦',g:'f',t:'梦幻'},
+ {id:'zh-CN-XiaomoNeural',n:'晓墨',g:'f',t:'文艺'},
+ {id:'zh-CN-XiaoqiuNeural',n:'晓秋',g:'f',t:'成熟'},
+ {id:'zh-CN-XiaoruiNeural',n:'晓睿',g:'f',t:'智慧'},
+ {id:'zh-CN-XiaoshuangNeural',n:'晓双',g:'f',t:'活泼'},
+ {id:'zh-CN-XiaoxuanNeural',n:'晓萱',g:'f',t:'清新'},
+ {id:'zh-CN-XiaoyanNeural',n:'晓颜',g:'f',t:'柔美'},
+ {id:'zh-CN-XiaoyouNeural',n:'晓悠',g:'f',t:'悠扬'},
+ {id:'zh-CN-XiaozhenNeural',n:'晓甄',g:'f',t:'端庄'},
+ {id:'zh-CN-YunxiNeural',n:'云希',g:'m',t:'清朗'},
+ {id:'zh-CN-YunyangNeural',n:'云扬',g:'m',t:'阳光'},
+ {id:'zh-CN-YunjianNeural',n:'云健',g:'m',t:'稳重'},
+ {id:'zh-CN-YunfengNeural',n:'云枫',g:'m',t:'磁性'},
+ {id:'zh-CN-YunhaoNeural',n:'云皓',g:'m',t:'豪迈'},
+ {id:'zh-CN-YunxiaNeural',n:'云夏',g:'m',t:'热情'},
+ {id:'zh-CN-YunyeNeural',n:'云野',g:'m',t:'野性'},
+ {id:'zh-CN-YunzeNeural',n:'云泽',g:'m',t:'深沉'}
+];
+var STYLES={general:'通用风格',assistant:'智能助手',chat:'聊天对话',customerservice:'客服专业',newscast:'新闻播报',affectionate:'亲切温暖',calm:'平静舒缓',cheerful:'愉快欢乐',gentle:'温和柔美',lyrical:'抒情诗意',serious:'严肃正式'};
+var SAMPLES={
+ intro:'VoiceCraft 是一款免费的在线配音工具，基于 Microsoft Edge TTS，提供二十一种自然流畅的中文音色。无论是短视频旁白、课件讲解，还是有声读物，输入文字即可一键生成高品质语音。',
+ news:'各位听众大家好，欢迎收听今日资讯。人工智能语音技术正在快速发展，语音合成与识别已经广泛应用于内容创作、无障碍服务和智能客服等场景，为创作者带来更高效的工具。',
+ lesson:'同学们好，今天我们来学习声音的数字化。声音是一种波，计算机通过采样和量化，把连续的声波转换成离散的数字信号。采样率越高，保留的声音细节就越丰富。'
+};
+var AUDIO_EXTS=['mp3','wav','m4a','flac','aac','ogg','webm','amr','3gp'];
+var MAX_AUDIO=10*1024*1024;
+var API_SPEECH='/v1/audio/speech';
+var API_STT='/v1/audio/transcriptions';
 
-        // 初始化页面
-        document.addEventListener('DOMContentLoaded', function() {
-            // 初始化国际化
-            initializeI18n();
-            
-            // 初始化其他功能
-            initializeInputMethodTabs();
-            initializeFileUpload();
-            initializeModeSwitcher();
-            initializeAudioUpload();
-            initializeTokenConfig();
-            initializeLanguageSwitcher();
-        });
+/* ===== 单一状态模型 ===== */
+var S={
+ mode:'tts', inputMode:'type',
+ voiceId:'zh-CN-XiaoxiaoNeural', gender:'all', query:'',
+ speed:1, pitch:0, volume:1, style:'general',
+ text:'', generating:false, genTimer:null, genAbort:null,
+ clip:null, playing:false,
+ history:[], seq:0,
+ sttFile:null, tokenMode:'default', transcribing:false, sttTimer:null, sttAbort:null,
+ theme:'dark'
+};
 
-        // 初始化输入方式切换
-        function initializeInputMethodTabs() {
-            const textInputTab = document.getElementById('textInputTab');
-            const fileUploadTab = document.getElementById('fileUploadTab');
-            const textInputArea = document.getElementById('textInputArea');
-            const fileUploadArea = document.getElementById('fileUploadArea');
+/* ===== 工具函数 ===== */
+function charsOf(s){return Array.from(s).length;}
+function estDur(chars,speed){return chars/(4.2*speed);}
+function fmtTime(sec){if(!isFinite(sec))sec=0;sec=Math.max(0,Math.round(sec));var m=Math.floor(sec/60),s=sec%60;return m+':'+(s<10?'0':'')+s;}
+function fmtSize(b){if(b<1024)return b+' B';if(b<1048576)return (b/1024).toFixed(1)+' KB';return (b/1048576).toFixed(2)+' MB';}
+function voiceById(id){for(var i=0;i<VOICES.length;i++)if(VOICES[i].id===id)return VOICES[i];return null;}
+function showAlert(el,msg,kind){el.textContent=msg;el.className='vc-alert show '+kind;}
+function hideAlert(el){el.className='vc-alert';el.textContent='';}
+function hashStr(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function seededBars(seed){var h=hashStr(seed),arr=[];for(var i=0;i<48;i++){h=(Math.imul(h,1664525)+1013904223)>>>0;arr.push(18+(h%83));}return arr;}
+function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function pad2(n){return n<10?'0'+n:''+n;}
+function stamp(d){return ''+d.getFullYear()+pad2(d.getMonth()+1)+pad2(d.getDate())+'-'+pad2(d.getHours())+pad2(d.getMinutes())+pad2(d.getSeconds());}/* ===== 轻提示 ===== */
+var toastTimer=null;
+function toast(msg){var el=$('vcToast');el.textContent=msg;el.style.opacity='1';if(toastTimer)clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.style.opacity='0';},3000);}
 
-            textInputTab.addEventListener('click', function() {
-                currentInputMethod = 'text';
-                textInputTab.classList.add('active');
-                fileUploadTab.classList.remove('active');
-                textInputArea.style.display = 'block';
-                fileUploadArea.style.display = 'none';
-                document.getElementById('text').required = true;
-            });
+/* ===== 偏好存储（仅非敏感偏好） ===== */
+function loadPrefs(){try{return JSON.parse(localStorage.getItem('vc-prefs')||'{}');}catch(e){return {};}}
+function savePrefs(){try{localStorage.setItem('vc-prefs',JSON.stringify({theme:S.theme}));}catch(e){}}
 
-            fileUploadTab.addEventListener('click', function() {
-                currentInputMethod = 'file';
-                fileUploadTab.classList.add('active');
-                textInputTab.classList.remove('active');
-                textInputArea.style.display = 'none';
-                fileUploadArea.style.display = 'block';
-                document.getElementById('text').required = false;
-            });
-        }
+/* ===== 主题 ===== */
+function applyTheme(t){
+ S.theme=t;
+ document.documentElement.classList.toggle('vc-light',t==='light');
+ $('vcThemeIcon').innerHTML = t==='light'
+  ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
+  : '<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>';
+}
+$('vcThemeBtn').addEventListener('click',function(){
+ applyTheme(S.theme==='dark'?'light':'dark');savePrefs();
+});
 
-        // 初始化文件上传功能
-        function initializeFileUpload() {
-            const fileDropZone = document.getElementById('fileDropZone');
-            const fileInput = document.getElementById('fileInput');
-            const fileInfo = document.getElementById('fileInfo');
-            const fileRemoveBtn = document.getElementById('fileRemoveBtn');
+/* ===== 语言选择 ===== */
+$('vcLang').addEventListener('change',function(){
+ if(this.value!=='zh'){
+  toast('当前版本提供简体中文界面，多语言包将在后续版本上线。');
+  this.value='zh';
+ }
+});
 
-            // 点击上传区域
-            fileDropZone.addEventListener('click', function() {
-                fileInput.click();
-            });
+/* ===== 模式切换 ===== */
+function setMode(m){
+ S.mode=m;
+ var tts=m==='tts';
+ $('vcTabTts').setAttribute('aria-selected',String(tts));
+ $('vcTabStt').setAttribute('aria-selected',String(!tts));
+ $('vcPanelTts').hidden=!tts;
+ $('vcPanelStt').hidden=tts;
+}
+$('vcTabTts').addEventListener('click',function(){setMode('tts');});
+$('vcTabStt').addEventListener('click',function(){setMode('stt');});
 
-            // 文件选择
-            fileInput.addEventListener('change', function(e) {
-                const file = e.target.files[0];
-                if (file) {
-                    handleFileSelect(file);
-                }
-            });
+/* ===== 输入方式切换 ===== */
+function setInputMode(m){
+ S.inputMode=m;
+ var type=m==='type';
+ $('vcTabType').setAttribute('aria-selected',String(type));
+ $('vcTabTxt').setAttribute('aria-selected',String(!type));
+ $('vcInputType').hidden=!type;
+ $('vcInputTxt').hidden=type;
+}
+$('vcTabType').addEventListener('click',function(){setInputMode('type');});
+$('vcTabTxt').addEventListener('click',function(){setInputMode('txt');});
 
-            // 拖拽功能
-            fileDropZone.addEventListener('dragover', function(e) {
-                e.preventDefault();
-                fileDropZone.classList.add('dragover');
-            });
+/* ===== 文本与统计 ===== */
+function updateTextMeta(){
+ var c=charsOf(S.text);
+ $('vcCharCount').textContent=c;
+ $('vcEstDur').textContent=c?fmtTime(estDur(c,S.speed)):'0:00';
+ $('vcSegCount').textContent=c?Math.ceil(c/1500):0;
+}
+$('vcText').addEventListener('input',function(){
+ S.text=this.value;updateTextMeta();hideAlert($('vcTextAlert'));hideAlert($('vcGenAlert'));
+});
+var sampleBtns=root.querySelectorAll('.vc-sample');
+for(var si=0;si<sampleBtns.length;si++){
+ sampleBtns[si].addEventListener('click',function(){
+  S.text=SAMPLES[this.getAttribute('data-sample')]||'';
+  $('vcText').value=S.text;updateTextMeta();hideAlert($('vcTextAlert'));hideAlert($('vcGenAlert'));
+  setInputMode('type');
+ });
+}
+$('vcClearTextBtn').addEventListener('click',function(){
+ S.text='';$('vcText').value='';updateTextMeta();hideAlert($('vcTextAlert'));$('vcText').focus();
+});
+$('vcPasteBtn').addEventListener('click',function(){
+ if(navigator.clipboard&&navigator.clipboard.readText){
+  navigator.clipboard.readText().then(function(t){
+   if(t){S.text=t;$('vcText').value=t;updateTextMeta();toast('已粘贴剪贴板内容');}
+   else toast('剪贴板为空');
+  }).catch(function(){toast('浏览器未授权读取剪贴板，请在文本框中直接粘贴（Ctrl+V）');$('vcText').focus();});
+ }else{toast('请在文本框中直接粘贴（Ctrl+V）');$('vcText').focus();}
+});
 
-            fileDropZone.addEventListener('dragleave', function(e) {
-                e.preventDefault();
-                fileDropZone.classList.remove('dragover');
-            });
+/* ===== TXT 上传（与后端一致：500KB / 10000 字） ===== */
+function loadTxtFile(file){
+ if(!file)return;
+ hideAlert($('vcTextAlert'));
+ if(!/\.txt$/i.test(file.name)&&file.type!=='text/plain'){
+  showAlert($('vcTextAlert'),'仅支持 .txt 文本文件，当前文件：'+file.name,'err');return;
+ }
+ if(file.size>500*1024){
+  showAlert($('vcTextAlert'),'TXT 文件 '+fmtSize(file.size)+' 超过 500KB 上限（与后端一致），请精简后重试。','err');return;
+ }
+ var reader=new FileReader();
+ reader.onload=function(){
+  var t=String(reader.result||'');
+  if(charsOf(t)>10000){
+   showAlert($('vcTextAlert'),'文本 '+charsOf(t)+' 字超过 10000 字上限（与后端一致），请分次生成。','err');return;
+  }
+  S.text=t;
+  $('vcText').value=t;updateTextMeta();
+  $('vcTxtName').textContent=file.name;
+  $('vcTxtSize').textContent=fmtSize(file.size)+' · '+charsOf(t)+' 字';
+  $('vcTxtInfo').hidden=false;
+  showAlert($('vcTextAlert'),'文本已载入，可切回「手动输入」继续编辑。','ok');
+ };
+ reader.onerror=function(){showAlert($('vcTextAlert'),'文件读取失败，请重试。','err');};
+ reader.readAsText(file,'UTF-8');
+}
+$('vcTxtDrop').addEventListener('click',function(){$('vcTxtFile').click();});
+$('vcTxtFile').addEventListener('change',function(){loadTxtFile(this.files[0]);this.value='';});
+$('vcTxtRemove').addEventListener('click',function(){
+ $('vcTxtInfo').hidden=true;S.text='';$('vcText').value='';updateTextMeta();hideAlert($('vcTextAlert'));
+});
+['dragover','dragenter'].forEach(function(ev){
+ $('vcTxtDrop').addEventListener(ev,function(e){e.preventDefault();this.classList.add('drag');});
+});
+['dragleave','drop'].forEach(function(ev){
+ $('vcTxtDrop').addEventListener(ev,function(e){e.preventDefault();this.classList.remove('drag');});
+});
+$('vcTxtDrop').addEventListener('drop',function(e){
+ if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0])loadTxtFile(e.dataTransfer.files[0]);
+});
 
-            fileDropZone.addEventListener('drop', function(e) {
-                e.preventDefault();
-                fileDropZone.classList.remove('dragover');
-                const file = e.dataTransfer.files[0];
-                if (file) {
-                    handleFileSelect(file);
-                }
-            });
+/* ===== 音色列表 ===== */
+function filteredVoices(){
+ var q=S.query.trim().toLowerCase();
+ return VOICES.filter(function(v){
+  if(S.gender!=='all'&&v.g!==S.gender)return false;
+  if(!q)return true;
+  var gl=v.g==='f'?'女声':'男声';
+  return v.n.toLowerCase().indexOf(q)>=0||v.t.toLowerCase().indexOf(q)>=0||v.id.toLowerCase().indexOf(q)>=0||gl.indexOf(q)>=0;
+ });
+}
+function renderVoices(){
+ var grid=$('vcVoiceGrid');grid.innerHTML='';
+ var list=filteredVoices();
+ if(!list.length){
+  var em=document.createElement('div');em.className='vc-empty';
+  em.innerHTML='没有匹配的音色。<button type="button" id="vcFilterClear">清除筛选</button>';
+  grid.appendChild(em);
+  $('vcFilterClear').addEventListener('click',function(){
+   S.query='';S.gender='all';$('vcVoiceSearch').value='';
+   var fb=$('vcGenderFilter').querySelectorAll('button');
+   for(var i=0;i<fb.length;i++)fb[i].setAttribute('aria-pressed',String(fb[i].getAttribute('data-gender')==='all'));
+   renderVoices();$('vcVoiceSearch').focus();
+  });
+ }else{
+  list.forEach(function(v){
+   var b=document.createElement('button');
+   b.type='button';b.className='vc-voice';b.setAttribute('data-vid',v.id);
+   b.setAttribute('aria-pressed',String(v.id===S.voiceId));
+   b.innerHTML='<span class="vc-avatar '+v.g+'">'+v.n.charAt(0)+'</span><span><span class="vc-vname">'+v.n+'</span><br><span class="vc-vdesc">'+(v.g==='f'?'女声':'男声')+' · '+v.t+'</span></span>';
+   b.addEventListener('click',function(){selectVoice(v.id);});
+   grid.appendChild(b);
+  });
+ }
+ $('vcVoiceCount').textContent='显示 '+list.length+' / '+VOICES.length+' 个音色';
+}
+function selectVoice(id){
+ S.voiceId=id;
+ var btns=$('vcVoiceGrid').querySelectorAll('.vc-voice');
+ for(var i=0;i<btns.length;i++)btns[i].setAttribute('aria-pressed',String(btns[i].getAttribute('data-vid')===id));
+ var v=voiceById(id);
+ $('vcVoiceSelChip').innerHTML=v?('<b>'+v.n+'</b> · '+v.t):'未选择';
+}
+$('vcVoiceSearch').addEventListener('input',function(){S.query=this.value;renderVoices();});
+var genderBtns=$('vcGenderFilter').querySelectorAll('button');
+for(var gi=0;gi<genderBtns.length;gi++){
+ genderBtns[gi].addEventListener('click',function(){
+  S.gender=this.getAttribute('data-gender');
+  for(var i=0;i<genderBtns.length;i++)genderBtns[i].setAttribute('aria-pressed',String(genderBtns[i]===this));
+  renderVoices();
+ });
+}
 
-            // 移除文件
-            fileRemoveBtn.addEventListener('click', function() {
-                selectedFile = null;
-                fileInput.value = '';
-                fileInfo.style.display = 'none';
-                fileDropZone.style.display = 'block';
-            });
-        }
+/* ===== 参数（音量 UI 为绝对百分比 0-200%，发送时转为偏移倍数 volume-1，匹配后端 ×100 的 SSML 偏移语义） ===== */
+function fmtSpeed(v){return parseFloat(v.toFixed(2))+'×';}
+function updateParamOuts(){
+ $('vcSpeedOut').textContent=fmtSpeed(S.speed);
+ $('vcPitchOut').textContent=(S.pitch>0?'+':'')+S.pitch+' Hz';
+ $('vcVolumeOut').textContent=Math.round(S.volume*100)+'%';
+}
+$('vcSpeed').addEventListener('input',function(){S.speed=parseFloat(this.value);updateParamOuts();updateTextMeta();});
+$('vcPitch').addEventListener('input',function(){S.pitch=parseInt(this.value,10);updateParamOuts();});
+$('vcVolume').addEventListener('input',function(){S.volume=parseFloat(this.value);updateParamOuts();});
+$('vcStyle').addEventListener('change',function(){S.style=this.value;});
+$('vcParamReset').addEventListener('click',function(){
+ S.speed=1;S.pitch=0;S.volume=1;S.style='general';
+ $('vcSpeed').value='1';$('vcPitch').value='0';$('vcVolume').value='1';$('vcStyle').value='general';
+ updateParamOuts();updateTextMeta();toast('参数已恢复默认');
+});/* ===== 生成语音：真实调用 Worker /v1/audio/speech ===== */
+function setGenUI(busy){
+ S.generating=busy;
+ var btn=$('vcGenerateBtn');btn.disabled=busy;
+ $('vcGenerateLabel').textContent=busy?'正在合成…':'开始生成语音';
+ $('vcProgress').hidden=!busy;
+ var ic=btn.querySelector('svg');if(ic)ic.style.display=busy?'none':'';
+ var sp=btn.querySelector('.vc-spinner');
+ if(busy&&!sp){sp=document.createElement('span');sp.className='vc-spinner';btn.insertBefore(sp,btn.firstChild);}
+ if(!busy&&sp)sp.remove();
+}
+function startGenProgress(segs){
+ var pct=0;
+ $('vcProgressBar').style.width='0%';$('vcProgressPct').textContent='0%';
+ $('vcProgressStage').textContent='连接 Edge TTS 服务…';
+ S.genTimer=setInterval(function(){
+  pct+=1.5+Math.random()*2.5;if(pct>92)pct=92;
+  $('vcProgressBar').style.width=pct+'%';
+  $('vcProgressPct').textContent=Math.round(pct)+'%';
+  $('vcProgressStage').textContent=pct<20?'连接 Edge TTS 服务…':(segs>1?('分段合成中（约 '+segs+' 段，长文本需稍候）…'):'云端合成中…');
+ },220);
+}
+function finishGenProgress(){
+ if(S.genTimer){clearInterval(S.genTimer);S.genTimer=null;}
+ $('vcProgressBar').style.width='100%';$('vcProgressPct').textContent='100%';
+ $('vcProgressStage').textContent='合成完成';
+}
+$('vcGenerateBtn').addEventListener('click',function(){
+ if(S.generating)return;
+ hideAlert($('vcTextAlert'));hideAlert($('vcGenAlert'));
+ var text=S.text.trim();
+ if(!text){showAlert($('vcTextAlert'),'请先输入要转换的文字，或点击上方示例文案快速体验。','err');$('vcText').focus();return;}
+ var c=charsOf(text);
+ if(c>60000){showAlert($('vcTextAlert'),'文本 '+c+' 字过长：后端最多支持 40 个分段（约 6 万字），请分次生成。','err');return;}
+ var v=voiceById(S.voiceId);
+ var segs=Math.ceil(c/1500);
+ stopPlayback();
+ setGenUI(true);startGenProgress(segs);
+ S.genAbort=new AbortController();
+ var t0=Date.now();
+ fetch(API_SPEECH,{
+  method:'POST',
+  headers:{'Content-Type':'application/json'},
+  signal:S.genAbort.signal,
+  body:JSON.stringify({input:text,voice:v.id,speed:S.speed,pitch:String(S.pitch),volume:String(Math.round((S.volume-1)*100)/100),style:S.style})
+ }).then(function(res){
+  var ct=res.headers.get('content-type')||'';
+  if(!res.ok||ct.indexOf('application/json')>=0){
+   return res.json().catch(function(){return null;}).then(function(j){
+    var msg=(j&&j.error&&j.error.message)||('合成服务返回异常（HTTP '+res.status+'）');
+    throw new Error(msg);
+   });
+  }
+  return res.blob();
+ }).then(function(blob){
+  if(!blob||blob.size===0)throw new Error('合成结果为空，请重试');
+  finishGenProgress();setGenUI(false);
+  var url=URL.createObjectURL(blob);
+  S.seq+=1;
+  var clip={
+   id:'g'+S.seq+'-'+Date.now(),
+   title:text.length>26?text.slice(0,26)+'…':text,
+   text:text, voiceId:v.id, voiceName:v.n, gender:v.g, trait:v.t,
+   speed:S.speed, pitch:S.pitch, volume:S.volume, style:S.style,
+   chars:c, url:url, size:blob.size, dur:estDur(c,S.speed),
+   bars:seededBars(v.id+'|'+text+'|'+S.speed+'|'+S.pitch),
+   elapsed:((Date.now()-t0)/1000).toFixed(1),
+   ts:new Date()
+  };
+  S.history.unshift(clip);
+  if(S.history.length>30){var old=S.history.pop();if(old.url)URL.revokeObjectURL(old.url);}
+  loadClip(clip,true);
+  renderHistory();
+  toast('合成完成：'+v.n+' · '+fmtSize(blob.size)+' · 用时 '+clip.elapsed+'s');
+ }).catch(function(err){
+  if(S.genTimer){clearInterval(S.genTimer);S.genTimer=null;}
+  setGenUI(false);
+  if(err&&err.name==='AbortError'){toast('已取消本次合成');return;}
+  showAlert($('vcGenAlert'),'语音合成失败：'+(err&&err.message?err.message:'网络错误，请检查 Worker 服务是否可用'),'err');
+ });
+});
 
-        // 处理文件选择
-        function handleFileSelect(file) {
-            // 验证文件类型
-            if (!file.type.includes('text/') && !file.name.toLowerCase().endsWith('.txt')) {
-                alert('请选择txt格式的文本文件');
-                return;
-            }
+/* ===== 播放器：真实音频 ===== */
+var audio=$('vcAudio');
+function renderWave(){
+ var w=$('vcWave');w.innerHTML='';
+ if(!S.clip)return;
+ var bars=S.clip.bars;
+ for(var i=0;i<bars.length;i++){
+  var b=document.createElement('i');
+  b.style.height=bars[i]+'%';
+  w.appendChild(b);
+ }
+ paintWave();
+}
+function clipDur(){
+ if(S.clip&&isFinite(audio.duration)&&audio.duration>0)return audio.duration;
+ return S.clip?S.clip.dur:0;
+}
+function paintWave(){
+ if(!S.clip)return;
+ var w=$('vcWave'),bars=w.children;
+ var dur=clipDur();
+ var frac=dur>0?audio.currentTime/dur:0;
+ var lit=Math.floor(frac*bars.length);
+ for(var i=0;i<bars.length;i++)bars[i].className=i<lit?'on':'';
+ w.classList.toggle('playing',S.playing);
+ w.setAttribute('aria-valuenow',String(Math.round(frac*100)));
+ $('vcTimeCur').textContent=fmtTime(audio.currentTime);
+ $('vcTimeTotal').textContent=fmtTime(dur);
+}
+function setPlayIcon(){
+ $('vcPlayIcon').innerHTML=S.playing?'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>';
+ $('vcPlayBtn').setAttribute('aria-label',S.playing?'暂停':'播放');
+}
+function loadClip(clip,autoplay){
+ stopPlayback();
+ S.clip=clip;
+ $('vcPlayerEmpty').hidden=true;
+ $('vcPlayerBody').hidden=false;
+ $('vcPlayerMeta').hidden=false;
+ $('vcNowTitle').textContent=clip.title;
+ $('vcNowSub').textContent=clip.voiceName+'（'+(clip.gender==='f'?'女声':'男声')+'·'+clip.trait+'） · '+fmtSpeed(clip.speed)+' · '+(clip.pitch>0?'+':'')+clip.pitch+'Hz · 音量'+Math.round(clip.volume*100)+'% · '+STYLES[clip.style]+' · '+clip.chars+' 字';
+ var dl=$('vcDownloadBtn');
+ dl.href=clip.url;
+ dl.setAttribute('download','voicecraft-'+clip.voiceName+'-'+stamp(clip.ts)+'.mp3');
+ audio.src=clip.url;
+ audio.currentTime=0;
+ renderWave();
+ if(autoplay){
+  audio.play().then(function(){S.playing=true;setPlayIcon();paintWave();})
+  .catch(function(){S.playing=false;setPlayIcon();paintWave();toast('浏览器拦截了自动播放，请点击播放按钮试听');});
+ }else{paintWave();}
+}
+function stopPlayback(){
+ if(!audio.paused)audio.pause();
+ S.playing=false;setPlayIcon();paintWave();
+}
+audio.addEventListener('loadedmetadata',function(){paintWave();});
+audio.addEventListener('timeupdate',function(){paintWave();});
+audio.addEventListener('play',function(){S.playing=true;setPlayIcon();paintWave();});
+audio.addEventListener('pause',function(){S.playing=false;setPlayIcon();paintWave();});
+audio.addEventListener('ended',function(){S.playing=false;setPlayIcon();paintWave();});
+audio.addEventListener('error',function(){
+ if(S.clip&&audio.src){showAlert($('vcGenAlert'),'音频加载失败，请重新生成。','err');}
+});
+$('vcPlayBtn').addEventListener('click',function(){
+ if(!S.clip)return;
+ if(audio.paused){
+  if(audio.ended)audio.currentTime=0;
+  audio.play().catch(function(){toast('播放失败，请重新生成后再试');});
+ }else audio.pause();
+});
+$('vcBackBtn').addEventListener('click',function(){if(S.clip){audio.currentTime=Math.max(0,audio.currentTime-5);paintWave();}});
+$('vcFwdBtn').addEventListener('click',function(){if(S.clip){audio.currentTime=Math.min(clipDur(),audio.currentTime+5);paintWave();}});
+function seekFromEvent(e){
+ if(!S.clip)return;
+ var r=$('vcWave').getBoundingClientRect();
+ var frac=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
+ var dur=clipDur();
+ if(isFinite(dur)&&dur>0){audio.currentTime=frac*dur;paintWave();}
+}
+$('vcWave').addEventListener('pointerdown',function(e){
+ seekFromEvent(e);
+ var w=this;
+ try{w.setPointerCapture(e.pointerId);}catch(err){}
+ function mv(ev){seekFromEvent(ev);}
+ function up(){w.removeEventListener('pointermove',mv);w.removeEventListener('pointerup',up);w.removeEventListener('pointercancel',up);}
+ w.addEventListener('pointermove',mv);w.addEventListener('pointerup',up);w.addEventListener('pointercancel',up);
+});
+$('vcWave').addEventListener('keydown',function(e){
+ if(!S.clip)return;
+ var dur=clipDur();
+ if(e.key==='ArrowRight'){audio.currentTime=Math.min(dur,audio.currentTime+2);paintWave();e.preventDefault();}
+ if(e.key==='ArrowLeft'){audio.currentTime=Math.max(0,audio.currentTime-2);paintWave();e.preventDefault();}
+ if(e.key==='Home'){audio.currentTime=0;paintWave();e.preventDefault();}
+ if(e.key==='End'){audio.currentTime=dur;paintWave();e.preventDefault();}
+});
+$('vcDownloadBtn').addEventListener('click',function(){
+ if(!S.clip)return;
+ toast('开始下载 MP3：'+$('vcDownloadBtn').getAttribute('download'));
+});
 
-            // 验证文件大小
-            if (file.size > 500 * 1024) {
-                alert('文件大小不能超过500KB');
-                return;
-            }
+/* ===== 历史记录 ===== */
+function renderHistory(){
+ var list=$('vcHistoryList');list.innerHTML='';
+ $('vcHistCount').textContent=S.history.length;
+ $('vcHistoryEmpty').hidden=S.history.length>0;
+ $('vcHistClear').style.visibility=S.history.length?'visible':'hidden';
+ S.history.forEach(function(h){
+  var row=document.createElement('div');row.className='vc-hwrap';
+  var b=document.createElement('button');
+  b.type='button';b.className='vc-hitem'+(S.clip&&S.clip.id===h.id?' active':'');
+  b.setAttribute('data-hid',h.id);
+  b.innerHTML='<span class="vc-avatar '+h.gender+'">'+h.voiceName.charAt(0)+'</span><span class="vc-h-text"><span class="vc-h-title">'+escapeHtml(h.title)+'</span><br><span class="vc-h-meta">'+h.voiceName+' · '+fmtSpeed(h.speed)+' · '+h.chars+' 字 · '+fmtSize(h.size)+'</span></span><span class="vc-h-dur">'+fmtTime(h.dur)+'</span>';
+  b.addEventListener('click',function(){loadClip(h,false);renderHistory();});
+  var del=document.createElement('button');
+  del.type='button';del.className='vc-h-del';del.setAttribute('aria-label','删除该记录');
+  del.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>';
+  del.addEventListener('click',function(){
+   var wasCurrent=S.clip&&S.clip.id===h.id;
+   S.history=S.history.filter(function(x){return x.id!==h.id;});
+   if(h.url)URL.revokeObjectURL(h.url);
+   if(wasCurrent){stopPlayback();S.clip=null;audio.removeAttribute('src');audio.load();$('vcPlayerBody').hidden=true;$('vcPlayerEmpty').hidden=false;$('vcPlayerMeta').hidden=true;}
+   renderHistory();
+   toast('已删除该记录');
+  });
+  row.appendChild(b);row.appendChild(del);
+  list.appendChild(row);
+ });
+}
+$('vcHistClear').addEventListener('click',function(){
+ if(!S.history.length)return;
+ stopPlayback();
+ S.history.forEach(function(h){if(h.url)URL.revokeObjectURL(h.url);});
+ S.history=[];S.clip=null;
+ audio.removeAttribute('src');audio.load();
+ $('vcPlayerBody').hidden=true;$('vcPlayerEmpty').hidden=false;$('vcPlayerMeta').hidden=true;
+ renderHistory();toast('历史已清空');
+});/* ===== STT：音频上传（与后端一致：9 格式 / 10MB） ===== */
+function loadAudioFile(file){
+ if(!file)return;
+ hideAlert($('vcAudioAlert'));
+ var ext=(file.name.split('.').pop()||'').toLowerCase();
+ if(AUDIO_EXTS.indexOf(ext)<0){
+  showAlert($('vcAudioAlert'),'不支持的格式「.'+ext+'」。支持：'+AUDIO_EXTS.join(' / '),'err');return;
+ }
+ if(file.size>MAX_AUDIO){
+  showAlert($('vcAudioAlert'),'文件 '+fmtSize(file.size)+' 超过 10MB 上限，请压缩或截取后重试。','err');return;
+ }
+ if(file.size===0){
+  showAlert($('vcAudioAlert'),'文件为空，请重新选择。','err');return;
+ }
+ S.sttFile=file;
+ $('vcAudioName').textContent=file.name;
+ $('vcAudioSize').textContent=fmtSize(file.size)+' · '+ext.toUpperCase();
+ $('vcAudioInfo').hidden=false;
+}
+$('vcAudioDrop').addEventListener('click',function(){$('vcAudioFile').click();});
+$('vcAudioFile').addEventListener('change',function(){loadAudioFile(this.files[0]);this.value='';});
+$('vcAudioRemove').addEventListener('click',function(){
+ S.sttFile=null;$('vcAudioInfo').hidden=true;hideAlert($('vcAudioAlert'));
+});
+['dragover','dragenter'].forEach(function(ev){
+ $('vcAudioDrop').addEventListener(ev,function(e){e.preventDefault();this.classList.add('drag');});
+});
+['dragleave','drop'].forEach(function(ev){
+ $('vcAudioDrop').addEventListener(ev,function(e){e.preventDefault();this.classList.remove('drag');});
+});
+$('vcAudioDrop').addEventListener('drop',function(e){
+ if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0])loadAudioFile(e.dataTransfer.files[0]);
+});
 
-            selectedFile = file;
-            
-            // 显示文件信息
-            document.getElementById('fileName').textContent = file.name;
-            document.getElementById('fileSize').textContent = formatFileSize(file.size);
-            document.getElementById('fileInfo').style.display = 'flex';
-            document.getElementById('fileDropZone').style.display = 'none';
-        }
+/* ===== STT：Token ===== */
+function setTokenMode(m){
+ S.tokenMode=m;
+ $('vcTokenDefault').setAttribute('aria-pressed',String(m==='default'));
+ $('vcTokenCustom').setAttribute('aria-pressed',String(m==='custom'));
+ $('vcTokenCustomWrap').hidden=m!=='custom';
+ $('vcTokenHint').textContent=m==='default'
+  ?'使用服务内置的默认 Token，无需任何配置，开箱即用。'
+  :'填入你自己的硅基流动 API Token，适合高频或大批量转录。';
+ hideAlert($('vcTokenAlert'));
+}
+$('vcTokenDefault').addEventListener('click',function(){setTokenMode('default');});
+$('vcTokenCustom').addEventListener('click',function(){setTokenMode('custom');$('vcTokenInput').focus();});
 
-        // 格式化文件大小
-        function formatFileSize(bytes) {
-            if (bytes === 0) return '0 Bytes';
-            const k = 1024;
-            const sizes = ['Bytes', 'KB', 'MB'];
-            const i = Math.floor(Math.log(bytes) / Math.log(k));
-            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
-        }
+/* ===== STT：真实调用 Worker /v1/audio/transcriptions ===== */
+function setSttUI(busy){
+ S.transcribing=busy;
+ var btn=$('vcTranscribeBtn');btn.disabled=busy;
+ $('vcTranscribeLabel').textContent=busy?'正在转录…':'开始语音转录';
+ $('vcSttProgress').hidden=!busy;
+ var ic=btn.querySelector('svg');if(ic)ic.style.display=busy?'none':'';
+ var sp=btn.querySelector('.vc-spinner');
+ if(busy&&!sp){sp=document.createElement('span');sp.className='vc-spinner';btn.insertBefore(sp,btn.firstChild);}
+ if(!busy&&sp)sp.remove();
+}
+function startSttProgress(){
+ var pct=0;
+ $('vcSttProgressBar').style.width='0%';$('vcSttPct').textContent='0%';
+ $('vcSttStage').textContent='上传音频到边缘节点…';
+ S.sttTimer=setInterval(function(){
+  pct+=1.5+Math.random()*2.5;if(pct>92)pct=92;
+  $('vcSttProgressBar').style.width=pct+'%';
+  $('vcSttPct').textContent=Math.round(pct)+'%';
+  $('vcSttStage').textContent=pct<25?'上传音频到边缘节点…':'SenseVoice 识别中…';
+ },220);
+}
+function updateSttMeta(){
+ $('vcSttChars').textContent=charsOf($('vcSttText').value);
+}
+$('vcSttText').addEventListener('input',updateSttMeta);
+$('vcTranscribeBtn').addEventListener('click',function(){
+ if(S.transcribing)return;
+ hideAlert($('vcAudioAlert'));hideAlert($('vcTokenAlert'));hideAlert($('vcSttAlert'));
+ if(!S.sttFile){showAlert($('vcAudioAlert'),'请先上传音频文件（支持拖拽），再开始转录。','err');return;}
+ var customTok='';
+ if(S.tokenMode==='custom'){
+  customTok=$('vcTokenInput').value.trim();
+  if(!customTok){showAlert($('vcTokenAlert'),'请输入自定义 Token，或切换回「默认 Token」。','err');$('vcTokenInput').focus();return;}
+ }
+ setSttUI(true);startSttProgress();
+ S.sttAbort=new AbortController();
+ var t0=Date.now();
+ var fd=new FormData();
+ fd.append('file',S.sttFile,S.sttFile.name);
+ if(customTok)fd.append('token',customTok);
+ fetch(API_STT,{method:'POST',body:fd,signal:S.sttAbort.signal}).then(function(res){
+  return res.json().catch(function(){return null;}).then(function(j){
+   if(!res.ok||(j&&j.error)){
+    var msg=(j&&j.error&&j.error.message)||('转录服务返回异常（HTTP '+res.status+'）');
+    throw new Error(msg);
+   }
+   if(!j||typeof j.text!=='string')throw new Error('转录结果格式异常，请重试');
+   return j;
+  });
+ }).then(function(j){
+  if(S.sttTimer){clearInterval(S.sttTimer);S.sttTimer=null;}
+  $('vcSttProgressBar').style.width='100%';$('vcSttPct').textContent='100%';
+  $('vcSttStage').textContent='转录完成';
+  setSttUI(false);
+  $('vcSttText').value=j.text;
+  $('vcSttTime').textContent=((Date.now()-t0)/1000).toFixed(1)+'s';
+  updateSttMeta();
+  $('vcSttEmpty').hidden=true;
+  $('vcSttBody').hidden=false;
+  $('vcSttModelChip').hidden=false;
+  showAlert($('vcSttAlert'),'转录完成，可直接编辑、复制或转为语音。','ok');
+ }).catch(function(err){
+  if(S.sttTimer){clearInterval(S.sttTimer);S.sttTimer=null;}
+  setSttUI(false);
+  if(err&&err.name==='AbortError'){toast('已取消本次转录');return;}
+  showAlert($('vcAudioAlert'),'语音转录失败：'+(err&&err.message?err.message:'网络错误，请检查 Worker 服务是否可用'),'err');
+ });
+});
 
-        // 表单提交处理
-        document.getElementById('ttsForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            
-            const voice = document.getElementById('voice').value;
-            const speed = document.getElementById('speed').value;
-            const pitch = document.getElementById('pitch').value;
-            const style = document.getElementById('style').value;
-            
-            const generateBtn = document.getElementById('generateBtn');
-            const resultContainer = document.getElementById('result');
-            const loading = document.getElementById('loading');
-            const success = document.getElementById('success');
-            const error = document.getElementById('error');
-            
-            // 验证输入
-            if (currentInputMethod === 'text') {
-                const text = document.getElementById('text').value;
-                if (!text.trim()) {
-                    alert('请输入要转换的文本内容');
-                    return;
-                }
-            } else if (currentInputMethod === 'file') {
-                if (!selectedFile) {
-                    alert('请选择要上传的txt文件');
-                    return;
-                }
-            }
-            
-            // 重置状态
-            resultContainer.style.display = 'block';
-            loading.style.display = 'block';
-            success.style.display = 'none';
-            error.style.display = 'none';
-            generateBtn.disabled = true;
-            generateBtn.textContent = '生成中...';
-            
-            try {
-                let response;
-                let textLength = 0;
-                
-                // 更新加载提示
-                const loadingText = document.getElementById('loadingText');
-                const progressInfo = document.getElementById('progressInfo');
-                
-                if (currentInputMethod === 'text') {
-                    // 手动输入文本
-                    const text = document.getElementById('text').value;
-                    textLength = text.length;
-                    
-                    // 根据文本长度显示不同的提示
-                    if (textLength > 3000) {
-                        loadingText.textContent = '正在处理长文本，请耐心等待...';
-                        progressInfo.textContent = '文本长度: ' + textLength + ' 字符，预计需要 ' + (Math.ceil(textLength / 1500) * 2) + ' 秒';
-                    } else {
-                        loadingText.textContent = '正在生成语音，请稍候...';
-                        progressInfo.textContent = '文本长度: ' + textLength + ' 字符';
-                    }
-                    
-                    response = await fetch('/v1/audio/speech', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                        },
-                        body: JSON.stringify({
-                            input: text,
-                            voice: voice,
-                            speed: parseFloat(speed),
-                            pitch: pitch,
-                            style: style
-                        })
-                    });
-                } else {
-                    // 文件上传
-                    loadingText.textContent = '正在处理上传的文件...';
-                    progressInfo.textContent = '文件: ' + selectedFile.name + ' (' + formatFileSize(selectedFile.size) + ')';
-                    
-                    const formData = new FormData();
-                    formData.append('file', selectedFile);
-                    formData.append('voice', voice);
-                    formData.append('speed', speed);
-                    formData.append('pitch', pitch);
-                    formData.append('style', style);
-                    
-                    response = await fetch('/v1/audio/speech', {
-                        method: 'POST',
-                        body: formData
-                    });
-                }
-                
-                if (!response.ok) {
-                    const errorData = await response.json();
-                    throw new Error(errorData.error?.message || '生成失败');
-                }
-                
-                const audioBlob = await response.blob();
-                const audioUrl = URL.createObjectURL(audioBlob);
-                
-                // 显示音频播放器
-                const audioPlayer = document.getElementById('audioPlayer');
-                const downloadBtn = document.getElementById('downloadBtn');
-                
-                audioPlayer.src = audioUrl;
-                downloadBtn.href = audioUrl;
-                
-                loading.style.display = 'none';
-                success.style.display = 'block';
-                
-                // 显示公众号推广组件
-                setTimeout(() => {
-                    const wechatPromotion = document.getElementById('wechatPromotion');
-                    wechatPromotion.style.display = 'block';
-                    wechatPromotion.classList.add('fade-in');
-                }, 1000);
-                
-            } catch (err) {
-                loading.style.display = 'none';
-                error.style.display = 'block';
-                
-                // 根据错误类型显示不同的提示
-                if (err.message.includes('Too many subrequests')) {
-                    error.textContent = '错误: 文本过长导致请求过多，请缩短文本内容或分段处理';
-                } else if (err.message.includes('频率限制') || err.message.includes('429')) {
-                    error.textContent = '错误: 请求过于频繁，请稍后再试';
-                } else if (err.message.includes('分块数量') && err.message.includes('超过限制')) {
-                    error.textContent = '错误: ' + err.message;
-                } else {
-                    error.textContent = '错误: ' + err.message;
-                }
-            } finally {
-                generateBtn.disabled = false;
-                generateBtn.innerHTML = '<span>🎙️</span><span>开始生成语音</span>';
-            }
-        });
+/* ===== STT：结果操作 ===== */
+$('vcCopyBtn').addEventListener('click',function(){
+ var t=$('vcSttText').value;
+ if(!t){toast('暂无可复制的文本');return;}
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(t).then(function(){toast('已复制 '+charsOf(t)+' 字到剪贴板');})
+  .catch(function(){$('vcSttText').select();toast('浏览器未授权自动复制，已选中文本，请按 Ctrl+C');});
+ }else{$('vcSttText').select();toast('已选中文本，请按 Ctrl+C 复制');}
+});
+$('vcTxtDownBtn').addEventListener('click',function(){
+ var t=$('vcSttText').value;
+ if(!t){toast('暂无可导出的文本');return;}
+ var blob=new Blob(['\ufeff'+t],{type:'text/plain;charset=utf-8'});
+ var url=URL.createObjectURL(blob);
+ var a=document.createElement('a');
+ a.href=url;a.download='transcription-'+stamp(new Date())+'.txt';
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(url);},4000);
+ toast('已导出 TXT 文本文件');
+});
+$('vcToTtsBtn').addEventListener('click',function(){
+ var t=$('vcSttText').value.trim();
+ if(!t){toast('转录结果为空，无法转为语音');return;}
+ S.text=t;$('vcText').value=t;updateTextMeta();
+ setInputMode('type');setMode('tts');hideAlert($('vcTextAlert'));hideAlert($('vcGenAlert'));
+ toast('已带入文字转语音，选择音色后即可生成');
+ $('vcText').focus();
+});
 
-        // 初始化模式切换器
-        function initializeModeSwitcher() {
-            const ttsMode = document.getElementById('ttsMode');
-            const transcriptionMode = document.getElementById('transcriptionMode');
-            const mainContent = document.querySelector('.main-content');
-            const transcriptionContainer = document.getElementById('transcriptionContainer');
-
-            ttsMode.addEventListener('click', function() {
-                switchMode('tts');
-            });
-
-            transcriptionMode.addEventListener('click', function() {
-                switchMode('transcription');
-            });
-        }
-
-        // 切换功能模式
-        function switchMode(mode) {
-            const ttsMode = document.getElementById('ttsMode');
-            const transcriptionMode = document.getElementById('transcriptionMode');
-            const mainContent = document.querySelector('.main-content');
-            const transcriptionContainer = document.getElementById('transcriptionContainer');
-            const wechatPromotion = document.getElementById('wechatPromotion');
-
-            currentMode = mode;
-
-            if (mode === 'tts') {
-                // 切换到TTS模式
-                ttsMode.classList.add('active');
-                transcriptionMode.classList.remove('active');
-                mainContent.style.display = 'block';
-                transcriptionContainer.style.display = 'none';
-            } else {
-                // 切换到语音转录模式
-                transcriptionMode.classList.add('active');
-                ttsMode.classList.remove('active');
-                mainContent.style.display = 'none';
-                transcriptionContainer.style.display = 'block';
-            }
-
-            // 隐藏推广组件
-            wechatPromotion.style.display = 'none';
-        }
-
-        // 初始化音频上传功能
-        function initializeAudioUpload() {
-            const audioDropZone = document.getElementById('audioDropZone');
-            const audioFileInput = document.getElementById('audioFileInput');
-            const audioFileInfo = document.getElementById('audioFileInfo');
-            const audioFileRemoveBtn = document.getElementById('audioFileRemoveBtn');
-
-            // 点击上传区域
-            audioDropZone.addEventListener('click', function() {
-                audioFileInput.click();
-            });
-
-            // 文件选择
-            audioFileInput.addEventListener('change', function(e) {
-                const file = e.target.files[0];
-                if (file) {
-                    handleAudioFileSelect(file);
-                }
-            });
-
-            // 拖拽功能
-            audioDropZone.addEventListener('dragover', function(e) {
-                e.preventDefault();
-                audioDropZone.classList.add('dragover');
-            });
-
-            audioDropZone.addEventListener('dragleave', function(e) {
-                e.preventDefault();
-                audioDropZone.classList.remove('dragover');
-            });
-
-            audioDropZone.addEventListener('drop', function(e) {
-                e.preventDefault();
-                audioDropZone.classList.remove('dragover');
-                const file = e.dataTransfer.files[0];
-                if (file) {
-                    handleAudioFileSelect(file);
-                }
-            });
-
-            // 移除文件
-            audioFileRemoveBtn.addEventListener('click', function() {
-                selectedAudioFile = null;
-                audioFileInput.value = '';
-                audioFileInfo.style.display = 'none';
-                audioDropZone.style.display = 'block';
-            });
-        }
-
-        // 处理音频文件选择
-        function handleAudioFileSelect(file) {
-            // 验证文件类型
-            const allowedTypes = [
-                'audio/mpeg', 'audio/mp3', 'audio/wav', 'audio/m4a', 'audio/flac', 'audio/aac',
-                'audio/ogg', 'audio/webm', 'audio/amr', 'audio/3gpp'
-            ];
-            
-            const isValidType = allowedTypes.some(type => 
-                file.type.includes(type) || 
-                file.name.toLowerCase().match(/\.(mp3|wav|m4a|flac|aac|ogg|webm|amr|3gp)$/i)
-            );
-
-            if (!isValidType) {
-                alert('请选择音频格式的文件（mp3、wav、m4a、flac、aac、ogg、webm、amr、3gp）');
-                return;
-            }
-
-            // 验证文件大小（限制为10MB）
-            if (file.size > 10 * 1024 * 1024) {
-                alert('音频文件大小不能超过10MB');
-                return;
-            }
-
-            selectedAudioFile = file;
-            
-            // 显示文件信息
-            document.getElementById('audioFileName').textContent = file.name;
-            document.getElementById('audioFileSize').textContent = formatFileSize(file.size);
-            document.getElementById('audioFileInfo').style.display = 'flex';
-            document.getElementById('audioDropZone').style.display = 'none';
-        }
-
-        // 初始化Token配置
-        function initializeTokenConfig() {
-            const tokenRadios = document.querySelectorAll('input[name="tokenOption"]');
-            const tokenInput = document.getElementById('tokenInput');
-
-            tokenRadios.forEach(radio => {
-                radio.addEventListener('change', function() {
-                    if (this.value === 'custom') {
-                        tokenInput.style.display = 'block';
-                        tokenInput.required = true;
-                    } else {
-                        tokenInput.style.display = 'none';
-                        tokenInput.required = false;
-                        tokenInput.value = '';
-                    }
-                });
-            });
-        }
-
-        // 处理语音转录表单提交
-        document.getElementById('transcriptionForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            
-            const transcribeBtn = document.getElementById('transcribeBtn');
-            const transcriptionResult = document.getElementById('transcriptionResult');
-            const transcriptionLoading = document.getElementById('transcriptionLoading');
-            const transcriptionSuccess = document.getElementById('transcriptionSuccess');
-            const transcriptionError = document.getElementById('transcriptionError');
-            
-            // 验证音频文件
-            if (!selectedAudioFile) {
-                alert('请选择要转录的音频文件');
-                return;
-            }
-            
-            // 获取Token配置
-            const tokenOption = document.querySelector('input[name="tokenOption"]:checked').value;
-            const customToken = document.getElementById('tokenInput').value;
-            
-            if (tokenOption === 'custom' && !customToken.trim()) {
-                alert('请输入自定义Token');
-                return;
-            }
-            
-            // 重置状态
-            transcriptionResult.style.display = 'block';
-            transcriptionLoading.style.display = 'block';
-            transcriptionSuccess.style.display = 'none';
-            transcriptionError.style.display = 'none';
-            transcribeBtn.disabled = true;
-            transcribeBtn.textContent = '转录中...';
-            
-            // 更新加载提示
-            const loadingText = document.getElementById('transcriptionLoadingText');
-            const progressInfo = document.getElementById('transcriptionProgressInfo');
-            loadingText.textContent = '正在转录音频，请稍候...';
-            progressInfo.textContent = '文件: ' + selectedAudioFile.name + ' (' + formatFileSize(selectedAudioFile.size) + ')';
-            
-            try {
-                // 构建FormData
-                const formData = new FormData();
-                formData.append('file', selectedAudioFile);
-                
-                if (tokenOption === 'custom') {
-                    formData.append('token', customToken);
-                }
-                
-                const response = await fetch('/v1/audio/transcriptions', {
-                    method: 'POST',
-                    body: formData
-                });
-                
-                if (!response.ok) {
-                    const errorData = await response.json();
-                    throw new Error(errorData.error?.message || '转录失败');
-                }
-                
-                const result = await response.json();
-                
-                // 显示转录结果
-                document.getElementById('transcriptionText').value = result.text || '';
-                transcriptionLoading.style.display = 'none';
-                transcriptionSuccess.style.display = 'block';
-                
-                // 显示公众号推广组件
-                setTimeout(() => {
-                    const wechatPromotion = document.getElementById('wechatPromotion');
-                    wechatPromotion.style.display = 'block';
-                    wechatPromotion.classList.add('fade-in');
-                }, 1000);
-                
-            } catch (err) {
-                transcriptionLoading.style.display = 'none';
-                transcriptionError.style.display = 'block';
-                transcriptionError.textContent = '错误: ' + err.message;
-            } finally {
-                transcribeBtn.disabled = false;
-                transcribeBtn.innerHTML = '<span>🎧</span><span>开始语音转录</span>';
-            }
-        });
-
-        // 复制转录结果
-        document.getElementById('copyTranscriptionBtn').addEventListener('click', function() {
-            const transcriptionText = document.getElementById('transcriptionText');
-            transcriptionText.select();
-            document.execCommand('copy');
-            
-            // 临时改变按钮文本
-            const originalText = this.innerHTML;
-            this.innerHTML = '<span>✅</span><span>已复制</span>';
-            setTimeout(() => {
-                this.innerHTML = originalText;
-            }, 2000);
-        });
-
-        // 编辑转录结果
-        document.getElementById('editTranscriptionBtn').addEventListener('click', function() {
-            const transcriptionText = document.getElementById('transcriptionText');
-            const isReadonly = transcriptionText.readOnly;
-            
-            if (isReadonly) {
-                transcriptionText.readOnly = false;
-                transcriptionText.focus();
-                this.innerHTML = '<span>💾</span><span>保存编辑</span>';
-            } else {
-                transcriptionText.readOnly = true;
-                this.innerHTML = '<span>✏️</span><span>编辑文本</span>';
-            }
-        });
-
-        // 转为语音功能
-        document.getElementById('useForTtsBtn').addEventListener('click', function() {
-            const transcriptionText = document.getElementById('transcriptionText').value;
-            
-            if (!transcriptionText.trim()) {
-                alert('转录结果为空，无法转换为语音');
-                return;
-            }
-            
-            // 切换到TTS模式
-            switchMode('tts');
-            
-            // 将转录文本填入TTS文本框
-            document.getElementById('text').value = transcriptionText;
-            
-            // 滚动到TTS区域
-            document.querySelector('.main-content').scrollIntoView({ behavior: 'smooth' });
-        });
-
-        // 初始化国际化
-        function initializeI18n() {
-            // 检查本地存储中的语言设置
-            const savedLang = localStorage.getItem('voicecraft-language');
-            
-            if (savedLang && translations[savedLang]) {
-                currentLanguage = savedLang;
-            } else {
-                // 自动检测浏览器语言
-                currentLanguage = detectLanguage();
-            }
-            
-            // 应用语言设置
-            setLanguage(currentLanguage);
-        }
-
-        // 初始化语言切换器
-        function initializeLanguageSwitcher() {
-            const languageBtn = document.getElementById('languageBtn');
-            const languageDropdown = document.getElementById('languageDropdown');
-
-            // 切换下拉菜单显示/隐藏
-            languageBtn.addEventListener('click', function(e) {
-                e.stopPropagation();
-                languageDropdown.classList.toggle('show');
-            });
-
-            // 点击页面其他地方时隐藏下拉菜单
-            document.addEventListener('click', function() {
-                languageDropdown.classList.remove('show');
-            });
-
-            // 语言选择
-            document.querySelectorAll('.language-option').forEach(option => {
-                option.addEventListener('click', function() {
-                    const selectedLang = this.getAttribute('data-lang');
-                    setLanguage(selectedLang);
-                    languageDropdown.classList.remove('show');
-                });
-            });
-        }
-    </script>
+/* ===== 初始化（唯一路径） ===== */
+(function init(){
+ var prefs=loadPrefs();
+ applyTheme(prefs.theme==='light'?'light':'dark');
+ setMode('tts');setInputMode('type');setTokenMode('default');
+ renderVoices();selectVoice(S.voiceId);
+ updateParamOuts();updateTextMeta();renderHistory();setPlayIcon();
+})();
+})();
+</script>
 </body>
 </html>
 `;
