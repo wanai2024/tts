@@ -12,8 +12,42 @@ const HTML_PAGE = `
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VoiceCraft - AI 语音工作台</title>
-<meta name="description" content="免费在线配音工具：基于 Microsoft Edge TTS 的文字转语音与 SenseVoice 语音转文字，支持 21 种中文音色与 MP3 下载。">
+<title>VoiceCraft 免费在线配音 - 文字转语音 &amp; 语音转文字工具</title>
+<meta name="description" content="VoiceCraft 免费在线配音工具：21 种中文音色的文字转语音（TTS），支持语速、音调、音量与 11 种风格调节，长文本自动分段，MP3 一键下载；SenseVoice 语音转文字（STT）支持 9 种音频格式。无需注册，兼容 OpenAI API。">
+<meta name="keywords" content="在线配音,文字转语音,语音转文字,TTS,STT,免费配音工具,Edge TTS,中文音色,MP3下载,VoiceCraft">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="VoiceCraft">
+<meta name="theme-color" content="#0d1017" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f4f9" media="(prefers-color-scheme: light)">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VoiceCraft">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="VoiceCraft 免费在线配音 - 文字转语音 &amp; 语音转文字工具">
+<meta property="og:description" content="21 种中文音色、11 种语音风格，长文本自动分段合成，MP3 一键下载；SenseVoice 语音转文字。免费、无需注册、兼容 OpenAI API。">
+<meta property="og:url" content="/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="VoiceCraft 免费在线配音 - 文字转语音 &amp; 语音转文字工具">
+<meta name="twitter:description" content="21 种中文音色、11 种语音风格，MP3 一键下载；SenseVoice 语音转文字。免费、无需注册。">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"/#website","url":"/","name":"VoiceCraft","alternateName":"VoiceCraft AI 语音工作台","description":"免费在线配音工具：文字转语音与语音转文字","inLanguage":"zh-CN"},{"@type":"WebApplication","@id":"/#app","url":"/","name":"VoiceCraft 免费在线配音工具","applicationCategory":"MultimediaApplication","operatingSystem":"Web","inLanguage":"zh-CN","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"featureList":["21 种中文音色文字转语音","语速 0.5-2.0 倍、音调 ±50Hz、音量 0-200% 调节","11 种语音风格","长文本自动分段合成（最多 40 段）","MP3 一键下载","9 种格式音频转文字（SenseVoice）","兼容 OpenAI 的 TTS/STT API"]},{"@type":"FAQPage","@id":"/#faq","mainEntity":[{"@type":"Question","name":"VoiceCraft 收费吗？需要注册吗？","acceptedAnswer":{"@type":"Answer","text":"完全免费、无需注册。文字转语音基于 Microsoft Edge TTS，打开页面即可使用，生成的音频可直接下载 MP3。"}},{"@type":"Question","name":"支持哪些音色和语言？","acceptedAnswer":{"@type":"Answer","text":"当前提供 21 种中文（普通话）音色：13 种女声、8 种男声，支持搜索与性别筛选；界面为简体中文，合成文本支持中文及中英混排。"}},{"@type":"Question","name":"长文本怎么处理？","acceptedAnswer":{"@type":"Answer","text":"手动输入或上传 TXT（不超过 500KB、10000 字）后，超过 1500 字自动分段、分批合成（最多 40 段），合成结果合并为一个 MP3 文件。"}},{"@type":"Question","name":"语音转文字支持什么格式？","acceptedAnswer":{"@type":"Answer","text":"支持 mp3、wav、m4a、flac、aac、ogg、webm、amr、3gp，单文件不超过 10MB，由硅基流动 SenseVoiceSmall 模型识别，自动检测语种，结果可编辑、复制、导出 TXT。"}},{"@type":"Question","name":"我的文本和音频会被保存吗？","acceptedAnswer":{"@type":"Answer","text":"不会。合成与识别在云端边缘节点即时处理，服务器不存储你的文本与音频；生成历史仅保存在当前页面会话，关闭页面即清除。详见隐私协议。"}}]}]}
+</script>
+<script>
+/* SEO：按实际部署域名补全 canonical / og:url / JSON-LD 绝对地址（Worker 与静态托管均生效） */
+(function(){try{
+ if(!/^https?:$/.test(location.protocol))return;
+ var o=location.origin;
+ var c=document.querySelector('link[rel="canonical"]');
+ if(c)c.setAttribute('href',o+'/');
+ var u=document.querySelector('meta[property="og:url"]');
+ if(u)u.setAttribute('content',o+'/');
+ var ld=document.querySelector('script[type="application/ld+json"]');
+ if(ld){ld.textContent=ld.textContent.split('"url":"/"').join('"url":"'+o+'/"').split('"@id":"/#').join('"@id":"'+o+'/#');}
+}catch(e){}})();
+</script>
 <style>
 :root{
   --vc-bg:#0d1017; --vc-surface:#141926; --vc-raised:#1b2232; --vc-line:#273049;
@@ -33,6 +67,7 @@ const HTML_PAGE = `
   --vc-warn-soft:rgba(192,127,22,.12); --vc-err-soft:rgba(214,69,69,.10);
 }
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{background:var(--vc-bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}
 #vcApp{
   max-width:1180px;margin:0 auto;color:var(--vc-text);
@@ -49,6 +84,7 @@ body{background:var(--vc-bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe
 #vcApp .vc-brand{display:flex;align-items:center;gap:12px}
 #vcApp .vc-logo{width:42px;height:42px;border-radius:12px;background:var(--vc-accent);display:flex;align-items:center;justify-content:center;color:var(--vc-accent-ink)}
 #vcApp .vc-brand h1{font-size:19px;font-weight:800;letter-spacing:.2px}
+#vcApp .vc-brand h1 .vc-h1-sub{font-size:13px;font-weight:600;color:var(--vc-muted)}
 #vcApp .vc-brand .vc-tag{display:block;font-size:12px;color:var(--vc-muted);font-weight:500}
 #vcApp .vc-top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #vcApp .vc-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--vc-line);color:var(--vc-muted);background:var(--vc-surface);white-space:nowrap}
@@ -69,6 +105,10 @@ body{background:var(--vc-bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe
 #vcApp .vc-card + .vc-card{margin-top:var(--vc-gap)}
 #vcApp .vc-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
 #vcApp .vc-card-title{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700}
+#vcApp .vc-h-card{font-size:inherit;font-weight:inherit;line-height:inherit}
+#vcApp .vc-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.vc-skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--vc-accent);color:var(--vc-accent-ink);padding:9px 16px;border-radius:0 0 10px 0;font-size:13px;font-weight:600}
+.vc-skip:focus{left:0}
 #vcApp .vc-card-title svg{color:var(--vc-accent)}
 #vcApp .vc-step{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:var(--vc-accent-soft);color:var(--vc-accent);font-size:12px;font-weight:700}
 
@@ -223,31 +263,55 @@ body{background:var(--vc-bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe
 #vcApp .vc-stt-empty{text-align:center;color:var(--vc-faint);padding:26px 12px;font-size:13px}
 #vcApp .vc-stt-empty svg{margin:0 auto 10px;color:var(--vc-line)}
 
-/* ===== 底部与提示 ===== */
-#vcApp .vc-footer{margin-top:var(--vc-gap);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--vc-faint)}
-#vcApp .vc-footer .vc-feats{display:flex;gap:14px;flex-wrap:wrap}
-#vcApp .vc-footer .vc-feat{display:inline-flex;align-items:center;gap:5px}
-#vcApp .vc-footer .vc-feat svg{color:var(--vc-ok)}
+/* ===== 页脚 ===== */
+#vcApp .vc-footer{margin-top:28px;border-top:1px solid var(--vc-line);padding-top:20px;font-size:12.5px;color:var(--vc-muted)}
+#vcApp .vc-foot-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:20px}
+#vcApp .vc-foot-brand .vc-foot-logo{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:800;color:var(--vc-text);margin-bottom:8px}
+#vcApp .vc-foot-brand .vc-foot-logo .vc-logo{width:30px;height:30px;border-radius:9px}
+#vcApp .vc-foot-desc{font-size:12px;line-height:1.75;color:var(--vc-muted);max-width:360px}
+#vcApp .vc-foot-feats{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--vc-faint)}
+#vcApp .vc-feat{display:inline-flex;align-items:center;gap:5px}
+#vcApp .vc-feat svg{color:var(--vc-ok)}
+#vcApp .vc-foot-col h3{font-size:12px;font-weight:700;color:var(--vc-text);margin-bottom:9px;letter-spacing:.4px}
+#vcApp .vc-foot-col ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+#vcApp .vc-foot-col a{font-size:12.5px;color:var(--vc-muted);transition:color .15s}
+#vcApp .vc-foot-col a:hover{color:var(--vc-accent);text-decoration:underline}
+#vcApp .vc-foot-bottom{margin-top:18px;padding-top:12px;border-top:1px solid var(--vc-line-soft);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--vc-faint)}
+#vcApp .vc-foot-bottom a{color:var(--vc-muted)}
+#vcApp .vc-foot-bottom a:hover{color:var(--vc-accent);text-decoration:underline}
+#vcApp .vc-foot-legal{display:flex;gap:14px;flex-wrap:wrap}
+
+/* ===== 返回顶部 ===== */
+#vcApp .vc-backtop{position:fixed;right:22px;bottom:26px;z-index:40;width:44px;height:44px;border-radius:12px;background:var(--vc-accent);color:var(--vc-accent-ink);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s,background .18s}
+#vcApp .vc-backtop.show{opacity:1;visibility:visible;transform:translateY(0)}
+#vcApp .vc-backtop:hover{background:var(--vc-accent-hover)}
 #vcApp [hidden]{display:none !important}
 #vcApp .vc-toast{position:absolute;top:14px;right:14px;z-index:30;max-width:320px;font-size:12.5px;padding:9px 13px;border-radius:10px;border:1px solid var(--vc-line);background:var(--vc-raised);color:var(--vc-text);box-shadow:0 6px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}
 
 /* ===== 响应式 ===== */
 @media (max-width:860px){
   #vcApp .vc-grid{grid-template-columns:minmax(0,1fr)}
+  #vcApp .vc-foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #vcApp .vc-foot-brand{grid-column:1/-1}
 }
 @media (max-width:520px){
   #vcApp{padding:14px}
   #vcApp .vc-modes{grid-template-columns:1fr}
   #vcApp .vc-brand h1{font-size:17px}
+  #vcApp .vc-brand h1 .vc-h1-sub{display:block;font-size:12px;margin-top:1px}
   #vcApp .vc-voice-grid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));max-height:200px}
   #vcApp .vc-download{margin-left:0;width:100%;justify-content:center}
+  #vcApp .vc-foot-grid{grid-template-columns:1fr 1fr;gap:16px}
+  #vcApp .vc-backtop{right:14px;bottom:18px;width:40px;height:40px}
 }
 @media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
   #vcApp .vc-wave.playing i.on{animation:none}
   #vcApp *{transition:none !important}
 }
 </style>
 <body>
+<a class="vc-skip" href="#vcMain">跳到主要内容</a>
 <div id="vcApp">
 
 <!-- ===== 顶栏 ===== -->
@@ -257,8 +321,8 @@ body{background:var(--vc-bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18"/><path d="M7 8v8"/><path d="M17 8v8"/><path d="M3 11v2"/><path d="M21 11v2"/></svg>
     </span>
     <div>
-      <h1>VoiceCraft</h1>
-      <span class="vc-tag">AI 语音工作台 · 基于 Microsoft Edge TTS</span>
+      <h1>VoiceCraft<span class="vc-h1-sub"> · 免费在线配音工具</span></h1>
+      <span class="vc-tag">AI 语音工作台 · 文字转语音 / 语音转文字 · 基于 Microsoft Edge TTS</span>
     </div>
   </div>
   <div class="vc-top-right">
@@ -283,6 +347,7 @@ body{background:var(--vc-bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe
 </header>
 
 <!-- ===== 模式切换 ===== -->
+<h2 class="vc-sr-only">功能模式：文字转语音 / 语音转文字</h2>
 <div class="vc-modes" role="tablist" aria-label="功能模式" id="vcModeTabs">
   <button type="button" class="vc-mode" role="tab" id="vcTabTts" aria-controls="vcPanelTts" aria-selected="true">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></svg>
@@ -293,12 +358,14 @@ body{background:var(--vc-bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe
     <span class="vc-mode-text">语音转文字<small>STT · SenseVoice 高精度识别</small></span>
   </button>
 </div><!-- ===== TTS 面板 ===== -->
+<main id="vcMain">
 <section id="vcPanelTts" role="tabpanel" aria-labelledby="vcTabTts">
+  <h2 class="vc-sr-only">文字转语音（TTS）：输入文本、选择音色、调节参数并生成下载</h2>
   <div class="vc-grid">
     <div><!-- 左列：文本 + 音色 -->
       <div class="vc-card">
         <div class="vc-card-head">
-          <span class="vc-card-title"><span class="vc-step">1</span>输入文本</span>
+          <span class="vc-card-title"><span class="vc-step">1</span><h2 class="vc-h-card">输入文本</h2></span>
           <div class="vc-seg" role="tablist" aria-label="输入方式" id="vcInputTabs">
             <button type="button" role="tab" id="vcTabType" aria-controls="vcInputType" aria-selected="true">手动输入</button>
             <button type="button" role="tab" id="vcTabTxt" aria-controls="vcInputTxt" aria-selected="false">上传 TXT</button>
@@ -342,7 +409,7 @@ body{background:var(--vc-bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe
 
       <div class="vc-card">
         <div class="vc-card-head">
-          <span class="vc-card-title"><span class="vc-step">2</span>选择音色</span>
+          <span class="vc-card-title"><span class="vc-step">2</span><h2 class="vc-h-card">选择音色</h2></span>
           <span class="vc-chip" id="vcVoiceSelChip">未选择</span>
         </div>
         <div class="vc-voice-tools">
@@ -364,7 +431,7 @@ body{background:var(--vc-bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe
     <div><!-- 右列：参数 + 生成 + 播放器 + 历史 -->
       <div class="vc-card">
         <div class="vc-card-head">
-          <span class="vc-card-title"><span class="vc-step">3</span>参数调节</span>
+          <span class="vc-card-title"><span class="vc-step">3</span><h2 class="vc-h-card">参数调节</h2></span>
           <button type="button" class="vc-reset" id="vcParamReset">恢复默认</button>
         </div>
         <div class="vc-param">
@@ -412,7 +479,7 @@ body{background:var(--vc-bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe
 
       <div class="vc-card" id="vcPlayerCard">
         <div class="vc-card-head">
-          <span class="vc-card-title"><span class="vc-step">4</span>试听与下载</span>
+          <span class="vc-card-title"><span class="vc-step">4</span><h2 class="vc-h-card">试听与下载</h2></span>
           <span class="vc-chip" id="vcPlayerMeta" hidden>MP3 · 24kHz · 48kbps</span>
         </div>
         <div class="vc-player-empty" id="vcPlayerEmpty">
@@ -446,7 +513,7 @@ body{background:var(--vc-bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe
 
       <div class="vc-card">
         <div class="vc-card-head">
-          <span class="vc-card-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>生成历史 <span class="vc-chip" id="vcHistCount">0</span></span>
+          <span class="vc-card-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><h2 class="vc-h-card">生成历史</h2> <span class="vc-chip" id="vcHistCount">0</span></span>
           <button type="button" class="vc-link-danger" id="vcHistClear">清空</button>
         </div>
         <div class="vc-history-list" id="vcHistoryList"></div>
@@ -456,11 +523,12 @@ body{background:var(--vc-bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe
   </div>
 </section><!-- ===== STT 面板 ===== -->
 <section id="vcPanelStt" aria-label="语音转文字" hidden>
+  <h2 class="vc-sr-only">语音转文字（STT）：上传音频、配置 Token 并获取转录结果</h2>
   <div class="vc-grid">
     <div><!-- 左列：上传 + Token -->
       <div class="vc-card">
         <div class="vc-card-head">
-          <span class="vc-card-title"><span class="vc-step">1</span>上传音频</span>
+          <span class="vc-card-title"><span class="vc-step">1</span><h2 class="vc-h-card">上传音频</h2></span>
         </div>
         <button type="button" class="vc-drop" id="vcAudioDrop">
           <span class="vc-drop-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
@@ -482,7 +550,7 @@ body{background:var(--vc-bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe
 
       <div class="vc-card">
         <div class="vc-card-head">
-          <span class="vc-card-title"><span class="vc-step">2</span>Token 配置</span>
+          <span class="vc-card-title"><span class="vc-step">2</span><h2 class="vc-h-card">Token 配置</h2></span>
           <div class="vc-seg" role="group" aria-label="Token 来源" id="vcTokenSeg">
             <button type="button" id="vcTokenDefault" aria-pressed="true">默认 Token</button>
             <button type="button" id="vcTokenCustom" aria-pressed="false">自定义 Token</button>
@@ -511,7 +579,7 @@ body{background:var(--vc-bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe
     <div><!-- 右列：转录结果 -->
       <div class="vc-card">
         <div class="vc-card-head">
-          <span class="vc-card-title"><span class="vc-step">3</span>转录结果</span>
+          <span class="vc-card-title"><span class="vc-step">3</span><h2 class="vc-h-card">转录结果</h2></span>
           <span class="vc-chip" id="vcSttModelChip" hidden>SenseVoiceSmall</span>
         </div>
         <div class="vc-stt-empty" id="vcSttEmpty">
@@ -537,7 +605,7 @@ body{background:var(--vc-bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe
       </div>
 
       <div class="vc-card">
-        <div class="vc-card-head"><span class="vc-card-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>使用提示</span></div>
+        <div class="vc-card-head"><span class="vc-card-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><h2 class="vc-h-card">使用提示</h2></span></div>
         <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;font-size:12.5px;color:var(--vc-muted)">
           <li style="display:flex;gap:8px"><span style="color:var(--vc-accent);font-weight:700">·</span>录音环境越安静，识别准确率越高；建议人声清晰、无背景音乐。</li>
           <li style="display:flex;gap:8px"><span style="color:var(--vc-accent);font-weight:700">·</span>支持中文、英文及中英混合音频，自动检测语种。</li>
@@ -548,19 +616,65 @@ body{background:var(--vc-bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe
     </div>
   </div>
 </section>
+</main>
 
-<!-- ===== 页脚 ===== -->
+<!-- ===== 页脚：版权 + 站点导航 ===== -->
 <footer class="vc-footer">
-  <div class="vc-feats">
-    <span class="vc-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>完全免费</span>
-    <span class="vc-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>无需注册</span>
-    <span class="vc-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>OpenAI API 兼容</span>
-    <span class="vc-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>边缘计算 · 无数据存储</span>
+  <div class="vc-foot-grid">
+    <div class="vc-foot-brand">
+      <div class="vc-foot-logo">
+        <span class="vc-logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18"/><path d="M7 8v8"/><path d="M17 8v8"/><path d="M3 11v2"/><path d="M21 11v2"/></svg></span>
+        VoiceCraft
+      </div>
+      <p class="vc-foot-desc">免费在线 AI 语音工作台：文字转语音（21 种中文音色）与语音转文字（SenseVoice），基于 Cloudflare Workers 边缘计算，音频即生成即下载，服务器不存储用户内容。</p>
+      <div class="vc-foot-feats">
+        <span class="vc-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>完全免费</span>
+        <span class="vc-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>无需注册</span>
+        <span class="vc-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>OpenAI API 兼容</span>
+        <span class="vc-feat"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>无数据存储</span>
+      </div>
+    </div>
+    <nav class="vc-foot-col" aria-label="产品导航">
+      <h3>产品</h3>
+      <ul>
+        <li><a href="/">首页工作台</a></li>
+        <li><a href="/#vcPanelTts" data-vc-mode="tts">文字转语音 TTS</a></li>
+        <li><a href="/#vcPanelStt" data-vc-mode="stt">语音转文字 STT</a></li>
+        <li><a href="/help#api">API 文档</a></li>
+      </ul>
+    </nav>
+    <nav class="vc-foot-col" aria-label="支持与关于">
+      <h3>支持与关于</h3>
+      <ul>
+        <li><a href="/help">帮助中心</a></li>
+        <li><a href="/help#faq">常见问题</a></li>
+        <li><a href="/about">关于我们</a></li>
+        <li><a href="https://github.com/wanai2024/tts" rel="noopener" target="_blank">GitHub 仓库</a></li>
+      </ul>
+    </nav>
+    <nav class="vc-foot-col" aria-label="法律条款">
+      <h3>法律条款</h3>
+      <ul>
+        <li><a href="/terms">用户协议</a></li>
+        <li><a href="/privacy">隐私协议</a></li>
+        <li><a href="/disclaimer">免责声明</a></li>
+      </ul>
+    </nav>
   </div>
-  <span>VoiceCraft · Cloudflare Workers + Edge TTS + SenseVoice</span>
+  <div class="vc-foot-bottom">
+    <span>© 2026 VoiceCraft · 保留所有权利 · 基于 <a href="https://github.com/wangwangit/tts" rel="noopener nofollow" target="_blank">wangwangit/tts</a>（MIT License）二次开发</span>
+    <span class="vc-foot-legal">
+      <a href="/terms">用户协议</a>
+      <a href="/privacy">隐私协议</a>
+      <a href="/disclaimer">免责声明</a>
+    </span>
+  </div>
 </footer>
 
 <div class="vc-toast" id="vcToast" role="status"></div>
+<button type="button" class="vc-backtop" id="vcBackTop" aria-label="返回顶部" title="返回顶部">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
 </div>
 
 <script>
@@ -1184,6 +1298,31 @@ $('vcToTtsBtn').addEventListener('click',function(){
  $('vcText').focus();
 });
 
+/* ===== 返回顶部 ===== */
+var backTopBtn=$('vcBackTop');
+function updateBackTop(){
+ var y=window.pageYOffset||document.documentElement.scrollTop||0;
+ backTopBtn.classList.toggle('show',y>480);
+}
+window.addEventListener('scroll',updateBackTop,{passive:true});
+backTopBtn.addEventListener('click',function(){
+ var reduce=false;
+ try{reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+ window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+ setTimeout(function(){if((window.pageYOffset||document.documentElement.scrollTop||0)>0)window.scrollTo(0,0);},700);
+});
+updateBackTop();
+
+/* ===== 页脚「文字转语音 / 语音转文字」直达对应模式 ===== */
+var footModeLinks=root.querySelectorAll('[data-vc-mode]');
+for(var fi=0;fi<footModeLinks.length;fi++){
+ footModeLinks[fi].addEventListener('click',function(e){
+  e.preventDefault();
+  setMode(this.getAttribute('data-vc-mode'));
+  window.scrollTo({top:0,behavior:'smooth'});
+ });
+}
+
 /* ===== 初始化（唯一路径） ===== */
 (function init(){
  var prefs=loadPrefs();
@@ -1191,12 +1330,583 @@ $('vcToTtsBtn').addEventListener('click',function(){
  setMode('tts');setInputMode('type');setTokenMode('default');
  renderVoices();selectVoice(S.voiceId);
  updateParamOuts();updateTextMeta();renderHistory();setPlayIcon();
+ var h=String(location.hash||'').toLowerCase();
+ if(h.indexOf('stt')>=0){setMode('stt');}
+ else if(h.indexOf('tts')>=0){setMode('tts');}
 })();
+window.addEventListener('hashchange',function(){
+ var h=String(location.hash||'').toLowerCase();
+ if(h.indexOf('stt')>=0)setMode('stt');
+ else if(h.indexOf('tts')>=0)setMode('tts');
+});
 })();
 </script>
 </body>
 </html>
 `;
+
+/* ============================================================
+ * 站点内容页与 SEO 基础设施
+ * - /terms /privacy /about /help /disclaimer：共享页头页脚的内容页
+ * - /robots.txt /sitemap.xml /favicon.svg：搜索引擎与站点资源
+ * - 404：品牌化未找到页面
+ * canonical / og:url / JSON-LD 由 Worker 按请求域名注入绝对地址
+ * ============================================================ */
+const SITE_LASTMOD = "2026-12-08";
+const SITE_PAGES = ["/", "/help", "/about", "/terms", "/privacy", "/disclaimer"];
+const GITHUB_REPO_URL = "https://github.com/wanai2024/tts";
+const UPSTREAM_REPO_URL = "https://github.com/wangwangit/tts";
+
+const FAVICON_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#4f7cff"/><g stroke="#ffffff" stroke-width="5" stroke-linecap="round" fill="none"><path d="M32 14v36"/><path d="M20 24v16"/><path d="M44 24v16"/><path d="M8 29v6"/><path d="M56 29v6"/></g></svg>';
+
+const SECURITY_HEADERS = {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Frame-Options": "SAMEORIGIN",
+    "Permissions-Policy": "camera=(), geolocation=(), payment=()"
+};
+
+function getSiteOrigin(request) {
+    try {
+        const u = new URL(request.url);
+        const proto = request.headers.get("x-forwarded-proto") || u.protocol.replace(":", "") || "https";
+        return proto + "://" + u.host;
+    } catch (e) {
+        return "";
+    }
+}
+
+/* 将页面中的根相对 canonical / og:url / JSON-LD 地址补全为当前域名绝对地址 */
+function absolutizeSeo(html, origin) {
+    if (!origin) return html;
+    return html
+        .replace(/(<link rel="canonical" href=")(\/[^"]*)(")/g, "$1" + origin + "$2$3")
+        .replace(/(<meta property="og:url" content=")(\/[^"]*)(")/g, "$1" + origin + "$2$3")
+        .split('"url":"/').join('"url":"' + origin + "/")
+        .split('"@id":"/').join('"@id":"' + origin + "/")
+        .split('"item":"/').join('"item":"' + origin + "/");
+}
+
+function htmlResponse(html, origin, status) {
+    return new Response(absolutizeSeo(html, origin), {
+        status: status || 200,
+        headers: {
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "no-cache",
+            "Content-Language": "zh-CN",
+            ...SECURITY_HEADERS,
+            ...makeCORSHeaders()
+        }
+    });
+}
+
+/* ----- 内容页共享样式（与主站同一设计语言，支持深浅色） ----- */
+const PAGE_CSS = `
+:root{
+  --vc-bg:#0d1017; --vc-surface:#141926; --vc-raised:#1b2232; --vc-line:#273049;
+  --vc-line-soft:#1e2536; --vc-text:#e9edf6; --vc-muted:#98a2ba; --vc-faint:#6b7590;
+  --vc-accent:#4f7cff; --vc-accent-hover:#3f6cf2; --vc-accent-ink:#ffffff;
+  --vc-teal:#38bdf8; --vc-ok:#34d399; --vc-warn:#f5b04c; --vc-err:#f27d7d;
+  --vc-accent-soft:rgba(79,124,255,.13); --vc-ok-soft:rgba(52,211,153,.12);
+  --vc-warn-soft:rgba(245,176,76,.12); --vc-err-soft:rgba(242,125,125,.12);
+  --vc-gap:18px; --vc-radius:14px;
+}
+:root.vc-light{
+  --vc-bg:#f2f4f9; --vc-surface:#ffffff; --vc-raised:#f7f9fd; --vc-line:#d9dfec;
+  --vc-line-soft:#e7ebf4; --vc-text:#17203a; --vc-muted:#5b6780; --vc-faint:#8a93ab;
+  --vc-accent:#3763eb; --vc-accent-hover:#2b55d8; --vc-accent-ink:#ffffff;
+  --vc-teal:#0e9fd8; --vc-ok:#0d9f6e; --vc-warn:#c07f16; --vc-err:#d64545;
+  --vc-accent-soft:rgba(55,99,235,.10); --vc-ok-soft:rgba(13,159,110,.10);
+  --vc-warn-soft:rgba(192,127,22,.12); --vc-err-soft:rgba(214,69,69,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--vc-bg);color:var(--vc-text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--vc-accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--vc-accent);outline-offset:2px;border-radius:6px}
+svg{display:block;flex:none}
+.vc-wrap{max-width:920px;margin:0 auto;padding:20px 20px 0}
+.vc-skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--vc-accent);color:var(--vc-accent-ink);padding:9px 16px;border-radius:0 0 10px 0;font-size:13px;font-weight:600}
+.vc-skip:focus{left:0}
+.vc-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.vc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 0 18px}
+.vc-brand{display:flex;align-items:center;gap:12px;color:var(--vc-text)}
+.vc-brand:hover{text-decoration:none}
+.vc-logo{width:42px;height:42px;border-radius:12px;background:var(--vc-accent);display:flex;align-items:center;justify-content:center;color:var(--vc-accent-ink)}
+.vc-brand-name{font-size:19px;font-weight:800;letter-spacing:.2px;line-height:1.2}
+.vc-brand-tag{display:block;font-size:12px;color:var(--vc-muted);font-weight:500}
+.vc-top-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.vc-top-nav a{font-size:13px;font-weight:600;color:var(--vc-muted);padding:7px 11px;border-radius:8px}
+.vc-top-nav a:hover{color:var(--vc-text);background:var(--vc-raised);text-decoration:none}
+.vc-top-nav a.vc-cta{background:var(--vc-accent);color:var(--vc-accent-ink)}
+.vc-top-nav a.vc-cta:hover{background:var(--vc-accent-hover);color:var(--vc-accent-ink)}
+.vc-mini{width:36px;height:36px;border-radius:10px;border:1px solid var(--vc-line);color:var(--vc-muted);display:flex;align-items:center;justify-content:center;background:var(--vc-surface)}
+.vc-mini:hover{color:var(--vc-text);border-color:var(--vc-faint)}
+.vc-crumbs{font-size:12.5px;color:var(--vc-faint);margin-bottom:14px}
+.vc-crumbs ol{list-style:none;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.vc-crumbs a{color:var(--vc-muted)}
+.vc-crumbs li[aria-current]{color:var(--vc-text);font-weight:600}
+.vc-crumbs .sep{color:var(--vc-faint)}
+.vc-page-head{margin-bottom:22px}
+.vc-page-head h1{font-size:26px;font-weight:800;letter-spacing:.2px;line-height:1.3}
+.vc-page-sub{margin-top:8px;font-size:13.5px;color:var(--vc-muted);max-width:720px}
+.vc-page-meta{margin-top:10px;font-size:12px;color:var(--vc-faint)}
+.vc-doc{background:var(--vc-surface);border:1px solid var(--vc-line);border-radius:var(--vc-radius);padding:24px;margin-bottom:var(--vc-gap)}
+.vc-doc section + section{margin-top:24px;padding-top:20px;border-top:1px solid var(--vc-line-soft)}
+.vc-doc h2{font-size:17px;font-weight:700;margin-bottom:10px;scroll-margin-top:20px}
+.vc-doc h3{font-size:14.5px;font-weight:700;margin:14px 0 7px}
+.vc-doc p{font-size:13.5px;color:var(--vc-muted);margin-bottom:9px}
+.vc-doc p strong,.vc-doc li strong{color:var(--vc-text)}
+.vc-doc ul,.vc-doc ol{margin:0 0 10px 20px;color:var(--vc-muted);font-size:13.5px}
+.vc-doc li{margin-bottom:6px}
+.vc-doc a{font-weight:600}
+.vc-callout{border:1px solid var(--vc-line);border-left:3px solid var(--vc-accent);background:var(--vc-raised);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--vc-muted);margin:12px 0}
+.vc-callout.warn{border-left-color:var(--vc-warn)}
+.vc-callout.ok{border-left-color:var(--vc-ok)}
+.vc-table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+.vc-table th,.vc-table td{border:1px solid var(--vc-line-soft);padding:8px 11px;text-align:left;vertical-align:top}
+.vc-table th{background:var(--vc-raised);color:var(--vc-text);font-weight:700;white-space:nowrap}
+.vc-table td{color:var(--vc-muted)}
+code{font-family:ui-monospace,Consolas,'Courier New',monospace;background:var(--vc-raised);border:1px solid var(--vc-line-soft);border-radius:5px;padding:1px 6px;font-size:12.5px;color:var(--vc-teal)}
+pre{background:var(--vc-raised);border:1px solid var(--vc-line-soft);border-radius:10px;padding:13px 15px;overflow:auto;margin:10px 0}
+pre code{background:none;border:0;padding:0;color:var(--vc-text);font-size:12.5px;line-height:1.7}
+details.vc-faq{border:1px solid var(--vc-line-soft);border-radius:10px;background:var(--vc-raised);margin-bottom:9px}
+details.vc-faq summary{cursor:pointer;padding:12px 15px;font-size:13.5px;font-weight:700;color:var(--vc-text);list-style:none;display:flex;align-items:center;gap:9px}
+details.vc-faq summary::before{content:'+';color:var(--vc-accent);font-weight:800;font-size:15px;line-height:1}
+details.vc-faq[open] summary::before{content:'−'}
+details.vc-faq .vc-faq-a{padding:0 15px 13px 33px;font-size:13px;color:var(--vc-muted)}
+.vc-toc{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:var(--vc-gap)}
+.vc-toc a{font-size:12.5px;font-weight:600;color:var(--vc-muted);border:1px solid var(--vc-line);background:var(--vc-surface);border-radius:999px;padding:6px 13px}
+.vc-toc a:hover{color:var(--vc-accent);border-color:var(--vc-accent);text-decoration:none}
+.vc-footer{margin-top:28px;border-top:1px solid var(--vc-line);padding-top:20px;font-size:12.5px;color:var(--vc-muted);padding-bottom:26px}
+.vc-foot-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:20px}
+.vc-foot-logo{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:800;color:var(--vc-text);margin-bottom:8px}
+.vc-foot-logo .vc-logo{width:30px;height:30px;border-radius:9px}
+.vc-foot-desc{font-size:12px;line-height:1.75;color:var(--vc-muted);max-width:360px}
+.vc-foot-feats{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--vc-faint)}
+.vc-feat{display:inline-flex;align-items:center;gap:5px}
+.vc-feat svg{color:var(--vc-ok)}
+.vc-foot-col h3{font-size:12px;font-weight:700;color:var(--vc-text);margin-bottom:9px;letter-spacing:.4px}
+.vc-foot-col ul{list-style:none;display:flex;flex-direction:column;gap:7px;margin:0}
+.vc-foot-col a{font-size:12.5px;color:var(--vc-muted);font-weight:400}
+.vc-foot-col a:hover{color:var(--vc-accent);text-decoration:underline}
+.vc-foot-bottom{margin-top:18px;padding-top:12px;border-top:1px solid var(--vc-line-soft);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--vc-faint)}
+.vc-foot-bottom a{color:var(--vc-muted)}
+.vc-foot-bottom a:hover{color:var(--vc-accent);text-decoration:underline}
+.vc-foot-legal{display:flex;gap:14px;flex-wrap:wrap}
+.vc-backtop{position:fixed;right:22px;bottom:26px;z-index:40;width:44px;height:44px;border-radius:12px;background:var(--vc-accent);color:var(--vc-accent-ink);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility .2s,background .18s}
+.vc-backtop.show{opacity:1;visibility:visible;transform:translateY(0)}
+.vc-backtop:hover{background:var(--vc-accent-hover)}
+@media (max-width:860px){
+  .vc-foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vc-foot-brand{grid-column:1/-1}
+}
+@media (max-width:520px){
+  .vc-wrap{padding:14px 14px 0}
+  .vc-page-head h1{font-size:22px}
+  .vc-doc{padding:17px}
+  .vc-foot-grid{grid-template-columns:1fr 1fr;gap:16px}
+  .vc-backtop{right:14px;bottom:18px;width:40px;height:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important}
+}
+`;
+
+/* ----- 内容页共享脚本：主题（与主站共用 vc-prefs）+ 返回顶部 ----- */
+const PAGE_JS = `
+(function(){
+'use strict';
+var KEY='vc-prefs';
+function loadTheme(){try{var p=JSON.parse(localStorage.getItem(KEY)||'{}');return p.theme==='light'?'light':'dark';}catch(e){return 'dark';}}
+function saveTheme(t){try{localStorage.setItem(KEY,JSON.stringify({theme:t}));}catch(e){}}
+var icon=document.getElementById('vcThemeIcon');
+function applyTheme(t){
+ document.documentElement.classList.toggle('vc-light',t==='light');
+ if(icon)icon.innerHTML=t==='light'
+  ?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
+  :'<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>';
+}
+var theme=loadTheme();
+applyTheme(theme);
+var tb=document.getElementById('vcThemeBtn');
+if(tb)tb.addEventListener('click',function(){theme=theme==='dark'?'light':'dark';applyTheme(theme);saveTheme(theme);});
+var bt=document.getElementById('vcBackTop');
+function upd(){var y=window.pageYOffset||document.documentElement.scrollTop||0;if(bt)bt.classList.toggle('show',y>480);}
+window.addEventListener('scroll',upd,{passive:true});
+if(bt)bt.addEventListener('click',function(){
+ var reduce=false;
+ try{reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+ window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+ setTimeout(function(){if((window.pageYOffset||document.documentElement.scrollTop||0)>0)window.scrollTo(0,0);},700);
+});
+upd();
+})();
+`;
+
+const LOGO_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18"/><path d="M7 8v8"/><path d="M17 8v8"/><path d="M3 11v2"/><path d="M21 11v2"/></svg>';
+const CHECK_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+
+function pageHeader() {
+    return '<a class="vc-skip" href="#vcMain">跳到主要内容</a>\n<div class="vc-wrap">\n<header class="vc-top">\n' +
+        '  <a class="vc-brand" href="/" aria-label="VoiceCraft 首页">\n    <span class="vc-logo">' + LOGO_SVG + '</span>\n' +
+        '    <span><span class="vc-brand-name">VoiceCraft</span><span class="vc-brand-tag">AI 语音工作台 · 免费文字转语音 / 语音转文字</span></span>\n  </a>\n' +
+        '  <nav class="vc-top-nav" aria-label="站点导航">\n' +
+        '    <a href="/">首页</a>\n    <a href="/help">帮助中心</a>\n    <a href="/about">关于</a>\n' +
+        '    <button type="button" class="vc-mini" id="vcThemeBtn" aria-label="切换深浅色主题" title="切换深浅色主题"><svg id="vcThemeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>\n' +
+        '    <a class="vc-cta" href="/">开始配音</a>\n  </nav>\n</header>\n';
+}
+
+function pageFooter() {
+    return '<footer class="vc-footer">\n  <div class="vc-foot-grid">\n' +
+        '    <div class="vc-foot-brand">\n      <div class="vc-foot-logo"><span class="vc-logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18"/><path d="M7 8v8"/><path d="M17 8v8"/><path d="M3 11v2"/><path d="M21 11v2"/></svg></span>VoiceCraft</div>\n' +
+        '      <p class="vc-foot-desc">免费在线 AI 语音工作台：文字转语音（21 种中文音色）与语音转文字（SenseVoice），基于 Cloudflare Workers 边缘计算，音频即生成即下载，服务器不存储用户内容。</p>\n' +
+        '      <div class="vc-foot-feats"><span class="vc-feat">' + CHECK_SVG + '完全免费</span><span class="vc-feat">' + CHECK_SVG + '无需注册</span><span class="vc-feat">' + CHECK_SVG + 'OpenAI API 兼容</span><span class="vc-feat">' + CHECK_SVG + '无数据存储</span></div>\n    </div>\n' +
+        '    <nav class="vc-foot-col" aria-label="产品导航">\n      <h3>产品</h3>\n      <ul>\n        <li><a href="/">首页工作台</a></li>\n        <li><a href="/#vcPanelTts">文字转语音 TTS</a></li>\n        <li><a href="/#vcPanelStt">语音转文字 STT</a></li>\n        <li><a href="/help#api">API 文档</a></li>\n      </ul>\n    </nav>\n' +
+        '    <nav class="vc-foot-col" aria-label="支持与关于">\n      <h3>支持与关于</h3>\n      <ul>\n        <li><a href="/help">帮助中心</a></li>\n        <li><a href="/help#faq">常见问题</a></li>\n        <li><a href="/about">关于我们</a></li>\n        <li><a href="' + GITHUB_REPO_URL + '" rel="noopener" target="_blank">GitHub 仓库</a></li>\n      </ul>\n    </nav>\n' +
+        '    <nav class="vc-foot-col" aria-label="法律条款">\n      <h3>法律条款</h3>\n      <ul>\n        <li><a href="/terms">用户协议</a></li>\n        <li><a href="/privacy">隐私协议</a></li>\n        <li><a href="/disclaimer">免责声明</a></li>\n      </ul>\n    </nav>\n  </div>\n' +
+        '  <div class="vc-foot-bottom">\n    <span>© 2026 VoiceCraft · 保留所有权利 · 基于 <a href="' + UPSTREAM_REPO_URL + '" rel="noopener nofollow" target="_blank">wangwangit/tts</a>（MIT License）二次开发</span>\n' +
+        '    <span class="vc-foot-legal"><a href="/terms">用户协议</a><a href="/privacy">隐私协议</a><a href="/disclaimer">免责声明</a></span>\n  </div>\n</footer>\n</div>\n' +
+        '<button type="button" class="vc-backtop" id="vcBackTop" aria-label="返回顶部" title="返回顶部"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button>\n';
+}
+
+function breadcrumbJsonLd(items) {
+    const list = items.map(function (it, i) {
+        return '{"@type":"ListItem","position":' + (i + 1) + ',"name":"' + it[0] + '","item":"' + it[1] + '"}';
+    }).join(",");
+    return '{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[' + list + ']}';
+}
+
+/* 组装一个完整内容页：SEO head + 共享头尾 + 主题/返回顶部脚本
+ * opts: path/title/description/keywords/h1/sub/meta/trail(面包屑[name,href])/jsonLd/body/ogType/robots */
+function buildPage(opts) {
+    const trail = [["首页", "/"]].concat(opts.trail || []);
+    const crumbHtml = '<nav class="vc-crumbs" aria-label="面包屑导航"><ol>' + trail.map(function (c, i) {
+        const last = i === trail.length - 1;
+        const sep = i > 0 ? '<li class="sep" aria-hidden="true">›</li>' : "";
+        return sep + (last ? '<li aria-current="page">' + c[0] + "</li>" : '<li><a href="' + c[1] + '">' + c[0] + "</a></li>");
+    }).join("") + "</ol></nav>";
+    const graph = (opts.jsonLd ? [opts.jsonLd] : []).concat([breadcrumbJsonLd(trail)]).join(",");
+    return '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
+        "<title>" + opts.title + "</title>\n" +
+        '<meta name="description" content="' + opts.description + '">\n' +
+        '<meta name="keywords" content="' + (opts.keywords || "VoiceCraft,在线配音,文字转语音,语音转文字") + '">\n' +
+        '<meta name="robots" content="' + (opts.robots || "index,follow") + '">\n' +
+        '<meta name="author" content="VoiceCraft">\n' +
+        '<meta name="theme-color" content="#0d1017" media="(prefers-color-scheme: dark)">\n<meta name="theme-color" content="#f2f4f9" media="(prefers-color-scheme: light)">\n' +
+        '<meta name="format-detection" content="telephone=no">\n' +
+        '<link rel="canonical" href="' + opts.path + '">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">\n' +
+        '<meta property="og:type" content="' + (opts.ogType || "article") + '">\n<meta property="og:site_name" content="VoiceCraft">\n<meta property="og:locale" content="zh_CN">\n' +
+        '<meta property="og:title" content="' + opts.title + '">\n<meta property="og:description" content="' + opts.description + '">\n<meta property="og:url" content="' + opts.path + '">\n' +
+        '<meta name="twitter:card" content="summary">\n<meta name="twitter:title" content="' + opts.title + '">\n<meta name="twitter:description" content="' + opts.description + '">\n' +
+        '<script type="application/ld+json">{"@context":"https://schema.org","@graph":[' + graph + "]}<\/script>\n" +
+        "<style>" + PAGE_CSS + "</style>\n</head>\n<body>\n" +
+        pageHeader() + crumbHtml +
+        '<main id="vcMain">\n<div class="vc-page-head"><h1>' + opts.h1 + "</h1>" +
+        (opts.sub ? '<p class="vc-page-sub">' + opts.sub + "</p>" : "") +
+        (opts.meta ? '<p class="vc-page-meta">' + opts.meta + "</p>" : "") +
+        "</div>\n" + opts.body + "\n</main>\n" +
+        pageFooter() +
+        "<script>" + PAGE_JS + "<\/script>\n</body>\n</html>";
+}
+
+/* ----- 用户协议 /terms ----- */
+function termsPage() {
+    const body = `<div class="vc-doc">
+<section id="s1"><h2>一、协议的接受与适用</h2>
+<p>欢迎使用 VoiceCraft（以下简称「本站」）。本站是一个免费的在线 AI 语音工作台，提供文字转语音（TTS）、语音转文字（STT）及相关 API 服务。你在访问、浏览或以任何方式使用本站时，即表示你已阅读、理解并同意接受本协议全部条款的约束。</p>
+<p><strong>如果你不同意本协议的任何内容，请立即停止使用本站。</strong>未成年人应在监护人陪同与指导下使用本站。</p></section>
+<section id="s2"><h2>二、服务说明</h2>
+<ul>
+<li><strong>文字转语音：</strong>基于 Microsoft Edge TTS，提供 21 种中文音色，支持语速（0.5–2.0 倍）、音调（±50Hz）、音量（0–200%）与 11 种语音风格调节，长文本自动分段合成，结果可试听并下载 MP3。</li>
+<li><strong>语音转文字：</strong>基于硅基流动 SenseVoiceSmall 模型，支持 mp3、wav、m4a、flac、aac、ogg、webm、amr、3gp 共 9 种格式（单文件不超过 10MB），转录结果可编辑、复制、导出 TXT。</li>
+<li><strong>API 服务：</strong>提供兼容 OpenAI 格式的 <code>/v1/audio/speech</code> 与 <code>/v1/audio/transcriptions</code> 接口，详见<a href="/help#api">帮助中心 · API 文档</a>。</li>
+</ul>
+<p>本站无需注册即可使用。为保障公共服务稳定，单次请求存在文本长度（不超过 10000 字 / 40 个分段）、文件大小等合理限制，具体以页面提示为准。</p></section>
+<section id="s3"><h2>三、用户行为规范</h2>
+<p>你承诺合法、善意地使用本站，<strong>不得</strong>利用本站制作、复制、发布或传播含有下列内容的信息：</p>
+<ol>
+<li>违反宪法确定的基本原则，危害国家安全、泄露国家秘密、颠覆国家政权、破坏国家统一的；</li>
+<li>损害国家荣誉和利益，歪曲、丑化、亵渎、否定英雄烈士事迹和精神的；</li>
+<li>宣扬恐怖主义、极端主义，煽动民族仇恨、民族歧视，破坏民族团结的；</li>
+<li>破坏国家宗教政策，宣扬邪教和封建迷信的；</li>
+<li>散布谣言，扰乱经济秩序和社会秩序，破坏社会稳定的；</li>
+<li>散布淫秽、色情、赌博、暴力、凶杀、恐怖或者教唆犯罪的；</li>
+<li>侮辱或者诽谤他人，侵害他人名誉、隐私、肖像、知识产权等合法权益的；</li>
+<li>含有法律、行政法规禁止的其他内容的。</li>
+</ol>
+<p>同时，你不得：以自动化脚本高频滥用公共接口或默认 Token，影响其他用户正常使用；对本站进行反向工程、恶意攻击、渗透测试或试图绕过服务限制；将本站用于电话骚扰、诈骗、伪造他人声音等违法或侵权用途。</p></section>
+<section id="s4"><h2>四、知识产权与生成内容</h2>
+<p>本站程序基于 <a href="${UPSTREAM_REPO_URL}" rel="noopener nofollow" target="_blank">wangwangit/tts</a>（MIT License）二次开发，仓库地址见 <a href="${GITHUB_REPO_URL}" rel="noopener" target="_blank">GitHub</a>。本站的界面设计、文案与标识等权利归本站维护者所有；Microsoft Edge TTS、SenseVoice、Cloudflare 等第三方服务的商标与权利归其各自所有者。</p>
+<p>在你遵守本协议且对输入文本享有合法权利的前提下，你可以将生成的音频用于个人学习、内容创作等用途。<strong>你应自行确保输入文本及生成内容的使用不侵犯任何第三方权利</strong>；涉及商业发布、公开传播或受监管场景的，请自行取得必要授权并遵守相关平台规则与法律法规。音色版权归微软所有，使用时请遵守其服务条款。</p></section>
+<section id="s5"><h2>五、服务的变更、中断与终止</h2>
+<p>本站按「现状」免费提供，有权根据运营情况对服务内容进行调整、升级、暂停或终止，并尽可能提前在页面公告。因上游服务（如 Edge TTS、硅基流动）策略变化、不可抗力或网络故障导致的服务中断，本站将尽力恢复但不承担违约责任。对违反本协议的用户，本站有权限制或拒绝向其提供服务。</p></section>
+<section id="s6"><h2>六、免责声明与责任限制</h2>
+<p>语音合成与识别结果受模型能力限制，可能存在读音、断句或识别误差，<strong>不构成任何专业建议</strong>，重要场景请人工复核。更多免责条款详见<a href="/disclaimer">免责声明</a>。在适用法律允许的最大范围内，本站对因使用或无法使用本站而产生的任何间接、附带、特殊或后果性损害不承担责任。</p></section>
+<section id="s7"><h2>七、协议的修改与联系我们</h2>
+<p>本站可能适时修订本协议，修订后的协议将在本页面公布并更新「最近更新」日期；重大变更将以页面公告等合理方式提示。若你在协议修订后继续使用本站，即视为接受修订后的协议。</p>
+<p>如对本协议有任何疑问、意见或投诉，请通过 <a href="${GITHUB_REPO_URL}/issues" rel="noopener" target="_blank">GitHub Issues</a> 与我们联系，我们会尽快处理。</p></section>
+</div>`;
+    return buildPage({
+        path: "/terms",
+        title: "用户协议 - VoiceCraft",
+        description: "VoiceCraft 用户协议：服务说明、用户行为规范、生成内容知识产权、免责与责任限制、协议修改与联系方式。使用本站即表示同意本协议。",
+        keywords: "VoiceCraft用户协议,服务条款,配音工具使用规范",
+        h1: "用户协议",
+        sub: "请在使用 VoiceCraft 前仔细阅读本协议。访问或使用本站即表示你同意以下全部条款。",
+        meta: "生效日期：2026 年 12 月 8 日 · 最近更新：2026 年 12 月 8 日",
+        trail: [["用户协议", "/terms"]],
+        body: body
+    });
+}
+
+/* ----- 隐私协议 /privacy ----- */
+function privacyPage() {
+    const body = `<div class="vc-doc">
+<section id="p1"><h2>一、引言</h2>
+<p>VoiceCraft（以下简称「本站」）深知隐私的重要性。本站定位为<strong>免注册、无账号、不存储用户内容</strong>的在线语音工具。本隐私协议说明你在本站输入或上传的数据如何被处理、哪些信息会被保留，以及你享有的权利。使用本站即表示你同意本协议所述的处理方式。</p></section>
+<section id="p2"><h2>二、我们如何处理你的数据</h2>
+<p>本站不设立用户账号，不要求你提供姓名、手机号、邮箱等任何个人身份信息。各项功能的数据流如下：</p>
+<table class="vc-table">
+<thead><tr><th>功能</th><th>涉及数据</th><th>处理方式</th></tr></thead>
+<tbody>
+<tr><td>文字转语音（TTS）</td><td>你输入或上传的文本、合成参数</td><td>经本站 Worker 转发至 Microsoft Edge TTS 云端合成，音频即时返回你的浏览器；<strong>服务器不落盘存储文本与音频</strong></td></tr>
+<tr><td>语音转文字（STT）</td><td>你上传的音频文件、可选的自定义 Token</td><td>经本站 Worker 转发至硅基流动（SiliconFlow）SenseVoiceSmall 识别，文本即时返回；<strong>服务器不落盘存储音频与结果</strong></td></tr>
+<tr><td>生成历史</td><td>本次会话生成的音频与参数</td><td>仅保存在<strong>当前页面会话的浏览器内存</strong>中，刷新或关闭页面即清除，不上传服务器</td></tr>
+<tr><td>界面偏好</td><td>深浅色主题选择</td><td>保存在你浏览器本地的 <code>localStorage</code>（键名 <code>vc-prefs</code>），不含任何个人身份信息，可随时清除</td></tr>
+</tbody>
+</table>
+<div class="vc-callout ok">简而言之：你的文本与音频只用于完成当次合成 / 识别请求，本站服务器不建立内容数据库，也不会将你的内容用于模型训练或任何二次用途。</div></section>
+<section id="p3"><h2>三、第三方服务</h2>
+<p>为实现核心功能，本站依赖以下第三方服务，你的相应数据会按功能需要传输给它们：</p>
+<ul>
+<li><strong>Microsoft Edge TTS：</strong>接收待合成文本与参数，返回音频。其数据处理遵循微软相关服务条款与隐私声明。</li>
+<li><strong>硅基流动（SiliconFlow）：</strong>接收待识别音频与你提供的 Token，返回转录文本。其数据处理遵循硅基流动平台的服务条款与隐私政策。</li>
+<li><strong>Cloudflare Workers：</strong>本站的运行平台，负责请求转发与边缘计算。Cloudflare 可能按其隐私政策记录必要的网络日志（如 IP、请求时间）用于安全与运维。</li>
+</ul>
+<p>本站与上述第三方各自独立承担其数据处理责任。建议你在使用前查阅其最新隐私政策。</p></section>
+<section id="p4"><h2>四、Cookie 与本地存储</h2>
+<p>本站<strong>不使用 Cookie</strong>，不接入任何第三方广告或行为分析 SDK。仅使用浏览器 <code>localStorage</code> 保存一项非敏感偏好（主题深浅色）。你可以通过浏览器设置随时清除该数据，清除后仅影响主题记忆，不影响功能使用。</p></section>
+<section id="p5"><h2>五、自定义 API Token 的保护</h2>
+<p>语音转文字支持填入你自己的硅基流动 API Token。该 Token <strong>仅随当次转录请求发送</strong>到你访问的 Worker 并转发给硅基流动，页面不会将其写入本地存储，服务器也不会记录或存储它。请勿在公共设备上勾选「记住密码」类浏览器功能保存 Token；如怀疑泄露，请立即到硅基流动平台重置。</p></section>
+<section id="p6"><h2>六、数据安全</h2>
+<p>本站全站通过 HTTPS 加密传输；Worker 不持久化用户内容，从架构上降低数据泄露风险。但请理解：互联网传输无法保证绝对安全，请避免上传包含他人隐私、商业秘密或涉密信息的文本与音频。</p></section>
+<section id="p7"><h2>七、未成年人保护</h2>
+<p>本站不面向未成年人主动收集任何个人信息（事实上不收集任何账号信息）。未成年人应在监护人指导下使用本站，监护人应对未成年人使用行为承担监护责任。</p></section>
+<section id="p8"><h2>八、你的权利与协议更新</h2>
+<p>由于本站不存储你的个人数据与内容，不存在需要向我们申请查阅、复制、更正或删除的服务器侧个人档案；浏览器本地偏好可自行清除。对本协议涉及的第三方处理行为，你可依据其隐私政策向相应平台行使权利。</p>
+<p>本协议可能适时更新，更新后将在本页面公布并修改「最近更新」日期。如有疑问或投诉，请通过 <a href="${GITHUB_REPO_URL}/issues" rel="noopener" target="_blank">GitHub Issues</a> 联系我们。</p></section>
+</div>`;
+    return buildPage({
+        path: "/privacy",
+        title: "隐私协议 - VoiceCraft",
+        description: "VoiceCraft 隐私协议：免注册、无账号、服务器不存储用户文本与音频；说明 TTS/STT 数据流、第三方服务（Edge TTS、硅基流动、Cloudflare）、本地存储与 Token 保护。",
+        keywords: "VoiceCraft隐私协议,隐私政策,数据安全,无数据存储",
+        h1: "隐私协议",
+        sub: "免注册、无账号、不存储用户内容——了解你的文本与音频在 VoiceCraft 中如何被处理。",
+        meta: "生效日期：2026 年 12 月 8 日 · 最近更新：2026 年 12 月 8 日",
+        trail: [["隐私协议", "/privacy"]],
+        body: body
+    });
+}
+
+/* ----- 关于我们 /about ----- */
+function aboutPage() {
+    const body = `<div class="vc-doc">
+<section id="a1"><h2>VoiceCraft 是什么</h2>
+<p><strong>VoiceCraft</strong> 是一个免费在线 AI 语音工作台，把「文字转语音（TTS）」与「语音转文字（STT）」放进同一个简洁界面：输入文字即可用 21 种自然中文音色生成配音并下载 MP3；上传音频即可高精度转录为可编辑文本。无需注册、打开即用，适合短视频旁白、课件讲解、有声读物、无障碍阅读等场景。</p></section>
+<section id="a2"><h2>核心能力</h2>
+<ul>
+<li><strong>21 种中文音色：</strong>13 种女声 + 8 种男声，支持搜索与性别筛选，晓晓、云希等音色支持最完整的风格表达。</li>
+<li><strong>精细参数调节：</strong>语速 0.5–2.0 倍、音调 ±50Hz、音量 0–200%，以及新闻播报、亲切温暖等 11 种语音风格。</li>
+<li><strong>长文本友好：</strong>手动输入或上传 TXT（≤500KB / ≤10000 字），超过 1500 字自动分段、分批合成（最多 40 段），合并为一个 MP3。</li>
+<li><strong>真实试听体验：</strong>波形进度、暂停、±5 秒快进退、拖拽与键盘 seek，一键下载含音色与时间戳命名的 MP3。</li>
+<li><strong>高精度转录：</strong>9 种音频格式（≤10MB），SenseVoiceSmall 自动检测语种，支持中英及混排，结果可编辑、复制、导出 TXT、一键转回语音。</li>
+<li><strong>开发者友好：</strong>兼容 OpenAI 格式的 TTS / STT API，可直接接入现有工作流，详见<a href="/help#api">API 文档</a>。</li>
+</ul></section>
+<section id="a3"><h2>技术架构</h2>
+<p>本站为纯原生 HTML / CSS / JavaScript 单页应用，无框架依赖，运行于 <strong>Cloudflare Workers</strong> 边缘网络：</p>
+<ul>
+<li><strong>语音合成：</strong>Worker 对接 Microsoft Edge TTS 云端接口，完成鉴权、SSML 参数拼装与长文本分段合并。</li>
+<li><strong>语音识别：</strong>Worker 转发音频至硅基流动 SenseVoiceSmall 模型完成转录。</li>
+<li><strong>隐私设计：</strong>服务器不落盘存储用户文本与音频；生成历史仅存于页面会话内存；本地仅记忆主题偏好。</li>
+</ul></section>
+<section id="a4"><h2>开源与致谢</h2>
+<p>本站为独立维护版本，基于 <a href="${UPSTREAM_REPO_URL}" rel="noopener nofollow" target="_blank">wangwangit/tts</a>（MIT License，作者：一只会飞的旺旺）二次开发，重写了全新 UI 并接通真实合成 / 下载链路，在此向原作者致谢。当前版本源码托管于 <a href="${GITHUB_REPO_URL}" rel="noopener" target="_blank">GitHub</a>。</p>
+<p>同时感谢 Microsoft Edge TTS、硅基流动 SenseVoice 与 Cloudflare Workers 提供的基础能力。相关商标与权利归各自所有者。</p></section>
+<section id="a5"><h2>联系我们</h2>
+<p>功能建议、问题反馈或合作意向，欢迎通过 <a href="${GITHUB_REPO_URL}/issues" rel="noopener" target="_blank">GitHub Issues</a> 与我们联系。使用前请阅读<a href="/terms">用户协议</a>与<a href="/privacy">隐私协议</a>。</p></section>
+</div>`;
+    return buildPage({
+        path: "/about",
+        title: "关于我们 - VoiceCraft 免费在线配音工具",
+        description: "了解 VoiceCraft：免费在线 AI 语音工作台，21 种中文音色文字转语音与 SenseVoice 语音转文字，基于 Cloudflare Workers + Edge TTS，开源致谢与联系方式。",
+        keywords: "VoiceCraft关于,在线配音工具介绍,Edge TTS,开源TTS",
+        h1: "关于 VoiceCraft",
+        sub: "一个免费、免注册、注重隐私的在线 AI 语音工作台。",
+        trail: [["关于我们", "/about"]],
+        jsonLd: '{"@type":"AboutPage","@id":"/about#page","url":"/about","name":"关于 VoiceCraft","inLanguage":"zh-CN","isPartOf":{"@id":"/#website"}}',
+        body: body
+    });
+}
+
+/* ----- 帮助中心 /help：使用指南 + API 文档 + FAQ ----- */
+const HELP_FAQS = [
+    ["VoiceCraft 收费吗？需要注册吗？", "完全免费、无需注册。文字转语音基于 Microsoft Edge TTS，打开页面即可使用，生成的音频可直接下载 MP3。"],
+    ["支持哪些音色和语言？", "当前提供 21 种中文（普通话）音色：13 种女声、8 种男声，支持搜索与性别筛选；界面为简体中文，合成文本支持中文及中英混排。"],
+    ["长文本怎么处理？", "手动输入或上传 TXT（不超过 500KB、10000 字）后，超过 1500 字自动分段、分批合成（最多 40 段），合成结果合并为一个 MP3 文件。"],
+    ["语音转文字支持什么格式？", "支持 mp3、wav、m4a、flac、aac、ogg、webm、amr、3gp，单文件不超过 10MB，由硅基流动 SenseVoiceSmall 模型识别，自动检测语种，结果可编辑、复制、导出 TXT。"],
+    ["我的文本和音频会被保存吗？", "不会。合成与识别在云端边缘节点即时处理，服务器不存储你的文本与音频；生成历史仅保存在当前页面会话，关闭页面即清除。详见隐私协议。"],
+    ["生成或转录失败怎么办？", "先检查文本 / 文件是否超出限制、网络是否正常；长文本合成耗时较长请耐心等待。若持续失败，可稍后重试或到 GitHub Issues 反馈，附上错误提示信息。"],
+    ["默认 Token 和自定义 Token 有什么区别？", "默认 Token 为本站提供的公共硅基流动额度，开箱即用但高频使用可能受限；填入自己的硅基流动 API Token 可获得独立额度，Token 仅随当次请求发送、不会被存储。"],
+    ["生成的音频可以商用吗？", "在遵守用户协议、对输入文本享有合法权利的前提下可用于内容创作；商业发布请自行确认授权并遵守相关平台规则与微软服务条款，详见用户协议与免责声明。"]
+];
+
+function helpPage() {
+    const faqHtml = HELP_FAQS.map(function (f) {
+        return '<details class="vc-faq"><summary>' + f[0] + '</summary><div class="vc-faq-a">' + f[1] + "</div></details>";
+    }).join("\n");
+    const faqLd = HELP_FAQS.map(function (f) {
+        return '{"@type":"Question","name":"' + f[0] + '","acceptedAnswer":{"@type":"Answer","text":"' + f[1] + '"}}';
+    }).join(",");
+    const body = `<nav class="vc-toc" aria-label="本页目录">
+<a href="#tts">文字转语音指南</a><a href="#stt">语音转文字指南</a><a href="#limits">规格与限制</a><a href="#api">API 文档</a><a href="#faq">常见问题</a>
+</nav>
+<div class="vc-doc">
+<section id="tts"><h2>文字转语音（TTS）使用指南</h2>
+<ol>
+<li><strong>输入文本：</strong>在文本框直接输入 / 粘贴，或切换到「上传 TXT」拖入 UTF-8 文本文件；也可点击「产品介绍 / 新闻播报 / 课件讲解」示例快速体验。</li>
+<li><strong>选择音色：</strong>21 种中文音色按性别筛选或搜索（如「晓晓」「温柔」「yunxi」），点击卡片即选中。</li>
+<li><strong>调节参数：</strong>语速 0.5–2.0 倍、音调 ±50Hz、音量 0–200%，并选择语音风格（风格效果因音色而异，晓晓、云希等支持最完整）。</li>
+<li><strong>生成与下载：</strong>点击「开始生成语音」，完成后可波形试听、±5 秒快进退、拖拽进度，点击「下载 MP3」保存（文件名含音色与时间戳）。</li>
+</ol>
+<p>生成历史保存在当前页面会话中，可回放、单条删除或清空；刷新页面后历史不再保留。</p></section>
+<section id="stt"><h2>语音转文字（STT）使用指南</h2>
+<ol>
+<li><strong>上传音频：</strong>拖拽或点击选择音频文件，支持 9 种常见格式，单文件不超过 10MB。</li>
+<li><strong>Token 配置：</strong>默认使用内置公共 Token，开箱即用；高频使用建议切换「自定义 Token」填入自己的硅基流动 API Token。</li>
+<li><strong>开始转录：</strong>点击「开始语音转录」，SenseVoiceSmall 自动检测语种（支持中文、英文及中英混合）。</li>
+<li><strong>处理结果：</strong>转录文本可直接编辑、复制、导出 TXT（带 BOM，Excel 打开不乱码），或一键「转为语音」换音色重新演绎。</li>
+</ol>
+<div class="vc-callout">录音环境越安静、人声越清晰，识别准确率越高；建议避免背景音乐与多人同时说话。</div></section>
+<section id="limits"><h2>规格与限制</h2>
+<table class="vc-table">
+<thead><tr><th>项目</th><th>限制 / 规格</th></tr></thead>
+<tbody>
+<tr><td>TXT 上传</td><td>≤500KB，≤10000 字，UTF-8 编码</td></tr>
+<tr><td>长文本分段</td><td>超过 1500 字自动分段，最多 40 段（约 6 万字）</td></tr>
+<tr><td>音频格式</td><td>mp3 / wav / m4a / flac / aac / ogg / webm / amr / 3gp，≤10MB</td></tr>
+<tr><td>输出音频</td><td>MP3 · 24kHz · 48kbps · 单声道</td></tr>
+<tr><td>语速 / 音调 / 音量</td><td>0.5–2.0× / -50–+50Hz / 0–200%</td></tr>
+<tr><td>音色 / 风格</td><td>21 种中文音色（13 女声 + 8 男声）/ 11 种风格</td></tr>
+</tbody>
+</table></section>
+<section id="api"><h2>API 文档（兼容 OpenAI 格式）</h2>
+<p>以下示例中的 <code>https://&lt;你的域名&gt;</code> 请替换为本站实际部署域名（即你当前访问的域名）。</p>
+<h3>文字转语音 POST /v1/audio/speech</h3>
+<pre><code>curl -X POST "https://&lt;你的域名&gt;/v1/audio/speech" \\
+  -H "Content-Type: application/json" \\
+  -d '{"input":"你好，世界","voice":"zh-CN-XiaoxiaoNeural","speed":1.0,"pitch":"0","volume":"0","style":"general"}' \\
+  --output speech.mp3</code></pre>
+<table class="vc-table">
+<thead><tr><th>参数</th><th>类型</th><th>默认</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><code>input</code></td><td>string</td><td>必填</td><td>待转换文本</td></tr>
+<tr><td><code>voice</code></td><td>string</td><td>zh-CN-XiaoxiaoNeural</td><td>音色 ID（21 种中文音色）</td></tr>
+<tr><td><code>speed</code></td><td>number</td><td>1.0</td><td>语速 0.5–2.0</td></tr>
+<tr><td><code>pitch</code></td><td>string</td><td>"0"</td><td>音调 -50–50（Hz）</td></tr>
+<tr><td><code>volume</code></td><td>string</td><td>"0"</td><td>音量偏移倍数：0=标准，0.5=+50%，-0.5=-50%</td></tr>
+<tr><td><code>style</code></td><td>string</td><td>"general"</td><td>语音风格（11 种）</td></tr>
+</tbody>
+</table>
+<h3>语音转文字 POST /v1/audio/transcriptions</h3>
+<pre><code>curl -X POST "https://&lt;你的域名&gt;/v1/audio/transcriptions" \\
+  -F "file=@audio.mp3" \\
+  -F "token=&lt;可选：你的硅基流动Token&gt;"</code></pre>
+<p>返回 JSON：<code>{"text":"识别出的文字"}</code>。不传 <code>token</code> 时使用内置默认 Token。接口错误以 OpenAI 风格 <code>error</code> 对象返回。</p></section>
+<section id="faq"><h2>常见问题（FAQ）</h2>
+${faqHtml}
+<p style="margin-top:12px">更多问题请到 <a href="${GITHUB_REPO_URL}/issues" rel="noopener" target="_blank">GitHub Issues</a> 反馈。</p></section>
+</div>`;
+    return buildPage({
+        path: "/help",
+        title: "帮助中心：使用指南、API 文档与常见问题 - VoiceCraft",
+        description: "VoiceCraft 帮助中心：文字转语音与语音转文字使用指南、规格限制（21 音色 / 40 分段 / 10MB 音频）、兼容 OpenAI 的 API 文档与常见问题解答。",
+        keywords: "VoiceCraft帮助,TTS教程,语音转文字教程,OpenAI兼容API,常见问题",
+        h1: "帮助中心",
+        sub: "使用指南、规格限制、API 文档与常见问题，帮你快速上手 VoiceCraft。",
+        trail: [["帮助中心", "/help"]],
+        jsonLd: '{"@type":"FAQPage","@id":"/help#faq","url":"/help","inLanguage":"zh-CN","mainEntity":[' + faqLd + "]}",
+        body: body
+    });
+}
+
+/* ----- 免责声明 /disclaimer ----- */
+function disclaimerPage() {
+    const body = `<div class="vc-doc">
+<section id="d1"><h2>一、服务性质</h2>
+<p>VoiceCraft（以下简称「本站」）是按「现状」与「可获得」状态免费提供的在线工具。本站不承诺服务永不中断、无错误或完全满足你的特定需求，亦不对合成 / 识别结果的准确性、完整性、适用性作任何明示或暗示的保证。</p></section>
+<section id="d2"><h2>二、内容责任</h2>
+<p>你对自行输入的文本、上传的音频及生成内容的使用<strong>独立承担全部责任</strong>。本站作为工具提供方，不对用户内容的事前审查承担义务，但有权在发现违法违规内容时依法采取删除、屏蔽、停止服务等措施。生成音频的音色权利归微软所有，商业或公开使用请自行确认符合其服务条款及相关法律法规。</p></section>
+<section id="d3"><h2>三、第三方依赖</h2>
+<p>本站依赖 Microsoft Edge TTS、硅基流动（SiliconFlow）与 Cloudflare Workers 等第三方服务。因第三方服务策略调整、接口变更、限流、故障或终止导致的功能受限或中断，本站不承担责任，但会尽力适配与恢复。第三方服务的数据处理行为由其各自隐私政策约束。</p></section>
+<section id="d4"><h2>四、结果使用风险</h2>
+<p>语音合成可能存在多音字、断句、韵律误差；语音识别可能存在错字、漏字。<strong>合成与识别结果不构成法律、医疗、金融等任何专业建议</strong>。用于出版、教学、无障碍服务、司法证据等重要场景前，请务必人工复核。因直接使用未经复核的结果造成的任何损失，本站不承担责任。</p></section>
+<section id="d5"><h2>五、责任限制</h2>
+<p>在适用法律允许的最大范围内，本站及其维护者对因使用或无法使用本站而产生的任何直接、间接、附带、特殊、惩罚性或后果性损害（包括但不限于利润损失、数据丢失、业务中断）不承担责任，即使已被告知该等损害的可能性。部分司法辖区不允许排除某些保证或限制责任，上述条款在该等辖区可能部分不适用，但不影响其余条款效力。</p></section>
+<section id="d6"><h2>六、其他</h2>
+<p>本声明与<a href="/terms">用户协议</a>、<a href="/privacy">隐私协议</a>共同构成你使用本站的完整约定；如有冲突，以用户协议为准。本声明的更新将在本页面公布。疑问请通过 <a href="${GITHUB_REPO_URL}/issues" rel="noopener" target="_blank">GitHub Issues</a> 联系。</p></section>
+</div>`;
+    return buildPage({
+        path: "/disclaimer",
+        title: "免责声明 - VoiceCraft",
+        description: "VoiceCraft 免责声明：服务按现状提供、用户内容责任自负、第三方依赖（Edge TTS / 硅基流动 / Cloudflare）风险、合成与识别结果使用风险及责任限制。",
+        keywords: "VoiceCraft免责声明,责任限制,工具免责",
+        h1: "免责声明",
+        sub: "使用 VoiceCraft 前请了解以下责任边界与风险提示。",
+        meta: "生效日期：2026 年 12 月 8 日 · 最近更新：2026 年 12 月 8 日",
+        trail: [["免责声明", "/disclaimer"]],
+        body: body
+    });
+}
+
+/* ----- 404 页面 ----- */
+function notFoundPage() {
+    const body = `<div class="vc-doc" style="text-align:center;padding:48px 24px">
+<p style="font-size:52px;font-weight:800;color:var(--vc-accent);line-height:1;margin-bottom:12px">404</p>
+<h2 style="margin-bottom:8px">页面不存在或已被移除</h2>
+<p>你访问的地址没有对应的内容。可以返回首页继续配音，或到帮助中心查找使用指南。</p>
+<p style="margin-top:18px"><a href="/" style="display:inline-block;background:var(--vc-accent);color:var(--vc-accent-ink);font-weight:700;padding:10px 22px;border-radius:10px">返回首页</a>
+<a href="/help" style="display:inline-block;border:1px solid var(--vc-line);color:var(--vc-text);font-weight:600;padding:10px 22px;border-radius:10px;margin-left:10px">帮助中心</a></p>
+</div>`;
+    return buildPage({
+        path: "/404",
+        title: "页面不存在（404） - VoiceCraft",
+        description: "你访问的页面不存在。返回 VoiceCraft 首页继续使用免费文字转语音与语音转文字工具。",
+        h1: "页面不存在",
+        robots: "noindex,follow",
+        trail: [["404", "/404"]],
+        body: body
+    });
+}
+
+/* ----- robots.txt / sitemap.xml ----- */
+function robotsTxt(origin) {
+    return "User-agent: *\nAllow: /\nDisallow: /v1/\n\nSitemap: " + origin + "/sitemap.xml\n";
+}
+
+function sitemapXml(origin) {
+    const urls = SITE_PAGES.map(function (p) {
+        const priority = p === "/" ? "1.0" : (p === "/help" ? "0.8" : "0.5");
+        return "  <url>\n    <loc>" + origin + p + "</loc>\n    <lastmod>" + SITE_LASTMOD + "</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>" + priority + "</priority>\n  </url>";
+    }).join("\n");
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "\n</urlset>\n";
+}
+
+/* __PAGE_ROUTES__ */
 
 export default {
     async fetch(request, env, ctx) {
@@ -1214,14 +1924,40 @@ async function handleRequest(request) {
 
     const requestUrl = new URL(request.url);
     const path = requestUrl.pathname;
+    const origin = getSiteOrigin(request);
 
     // 返回前端页面
     if (path === "/" || path === "/index.html") {
-        return new Response(HTML_PAGE, {
-            headers: {
-                "Content-Type": "text/html; charset=utf-8",
-                ...makeCORSHeaders()
-            }
+        return htmlResponse(HTML_PAGE, origin);
+    }
+
+    // 站点内容页（用户协议 / 隐私协议 / 关于 / 帮助 / 免责声明）
+    const contentPages = {
+        "/terms": termsPage,
+        "/privacy": privacyPage,
+        "/about": aboutPage,
+        "/help": helpPage,
+        "/disclaimer": disclaimerPage
+    };
+    const normalizedPath = path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
+    if (contentPages[normalizedPath]) {
+        return htmlResponse(contentPages[normalizedPath](), origin);
+    }
+
+    // SEO 基础设施：robots / sitemap / favicon
+    if (path === "/robots.txt") {
+        return new Response(robotsTxt(origin), {
+            headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=86400", ...SECURITY_HEADERS }
+        });
+    }
+    if (path === "/sitemap.xml") {
+        return new Response(sitemapXml(origin), {
+            headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600", ...SECURITY_HEADERS }
+        });
+    }
+    if (path === "/favicon.svg" || path === "/favicon.ico") {
+        return new Response(FAVICON_SVG, {
+            headers: { "Content-Type": "image/svg+xml", "Cache-Control": "public, max-age=604800", ...SECURITY_HEADERS }
         });
     }
 
@@ -1301,8 +2037,8 @@ async function handleRequest(request) {
         }
     }
 
-    // 默认返回 404
-    return new Response("Not Found", { status: 404 });
+    // 默认返回品牌化 404 页面
+    return htmlResponse(notFoundPage(), origin, 404);
 }
 
 async function handleOptions(request) {
